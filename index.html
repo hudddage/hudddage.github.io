@@ -459,6 +459,77 @@
       font-weight: 500;
     }
 
+    /* ============ 发表论文 ============ */
+    .pub-block {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px 32px 22px;
+    }
+    .pub-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pub-meta {
+      font-size: 13px;
+      color: var(--text-light);
+      letter-spacing: 0.02em;
+    }
+    .pub-year { margin-top: 22px; }
+    .pub-year-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .pub-year-head .year {
+      font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .pub-year-count {
+      font-size: 12px;
+      color: var(--text-light);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .pub-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .pub-list { list-style: none; }
+    .pub-list li {
+      display: flex;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(224, 220, 208, 0.75);
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-soft);
+    }
+    .pub-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .pub-num {
+      flex: 0 0 34px;
+      font-family: "Cormorant Garamond", "Noto Sans SC", serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.7;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .pub-cite { flex: 1; min-width: 0; }
+    .pub-cite strong { color: var(--primary); font-weight: 600; }
+
     /* ============ Responsive ============ */
     @media (max-width: 768px) {
       .container { padding: 0 20px; }
@@ -481,6 +552,10 @@
       .projects-table { overflow-x: auto; }
       .projects-table table { min-width: 600px; }
       .lang-switch { top: 12px; right: 14px; padding: 5px 13px; font-size: 12px; }
+      .pub-block { padding: 22px 20px 18px; }
+      .pub-year-head .year { font-size: 23px; }
+      .pub-list li { font-size: 13px; gap: 8px; }
+      .pub-num { flex-basis: 30px; font-size: 13px; }
     }
   </style>
 </head>
@@ -605,8 +680,8 @@
     <div class="container">
       <div class="section-header">
         <span class="section-num">02</span>
-        <h2 class="section-title"><span class="zh">研究成果简介</span><span class="en">Publications &amp; Grants</span></h2>
-        <span class="section-en">Publications &amp; Grants</span>
+        <h2 class="section-title"><span class="zh">研究成果简介</span><span class="en">Research Overview</span></h2>
+        <span class="section-en">Research Overview</span>
       </div>
       <div style="background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 28px 32px; font-size: 15px; color: var(--text-soft); line-height: 1.9;">
         <p style="margin-bottom: 16px;">
@@ -839,6 +914,222 @@
             <span class="zh">副教授 · 硕士研究生导师</span>
             <span class="en">Associate Professor · Master's Supervisor</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 发表论文 ============ -->
+  <section id="publications">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2 class="section-title"><span class="zh">发表论文</span><span class="en">Publications</span></h2>
+        <span class="section-en">Publications</span>
+      </div>
+      <div class="pub-block">
+        <div class="pub-head">
+          <span class="pub-meta"><span class="zh">2019–2026 年 · 共 32 篇</span><span class="en">2019–2026 · 32 papers</span></span>
+        </div>
+        <div class="pub-year">
+          <div class="pub-year-head">
+            <span class="year">2026</span>
+            <span class="pub-year-count"><span class="zh">9 篇</span><span class="en">9 papers</span></span>
+            <span class="pub-line"></span>
+          </div>
+          <ul class="pub-list">
+            <li>
+              <span class="pub-num">[1]</span>
+              <span class="pub-cite">Liu, Paiyong; Liu, Hongliang; <strong>Hu, Dongdong</strong>; Fu, Zhenxing. High-order structure-preserving scheme for the Klein-Gordon-Zakharov system with the generalized scalar auxiliary variable. Commun. Nonlinear Sci. Numer. Simul., 163 (2026), 110843.</span>
+            </li>
+            <li>
+              <span class="pub-num">[2]</span>
+              <span class="pub-cite">Chen, Minghua; Jiang, Huiling; <strong>Hu, Dongdong</strong>. Discrete gradient methods preserve the energy dissipation law and maximum bound principle of the time-fractional Allen-Cahn equation with general nonlinear potential. Comput. Methods Appl. Math., 26 (2026), 475–492.</span>
+            </li>
+            <li>
+              <span class="pub-num">[3]</span>
+              <span class="pub-cite">Jiang, Huiling; Fu, Yayun; Zhang, Wei; <strong>Hu, Dongdong</strong>; Liu, Hongliang. Unconditional convergence of a linearly implicit energy-dissipative and adaptive time-stepping scheme for the two-dimensional Ginzburg-Landau equation. Commun. Nonlinear Sci. Numer. Simul., 161 (2026), 110216.</span>
+            </li>
+            <li>
+              <span class="pub-num">[4]</span>
+              <span class="pub-cite">Li, Jianxin; Qiu, Zeshan; <strong>Hu, Dongdong</strong>; Li, Xiaotong. Robust, unconditionally stable, and fourth-order compact difference scheme for the two-dimensional Riesz fractional advection-dispersion equation. Comput. Math. Appl., 216 (2026), 267–281.</span>
+            </li>
+            <li>
+              <span class="pub-num">[5]</span>
+              <span class="pub-cite">Qiu, Zeshan; <strong>Hu, Dongdong</strong>; Li, Jianxin; Jiang, Taiqiang. A Crank-Nicolson ADI compact difference scheme for the two-dimensional tempered space-fractional diffusion equation. Comput. Math. Appl., 216 (2026), 71–87.</span>
+            </li>
+            <li>
+              <span class="pub-num">[6]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Huang, Haorong; Fu, Yayun; Chen, Minghua. Unconditionally energy-dissipation- and maximum-bound-principle-preserving scheme for the time-fractional Allen-Cahn equation. Adv. Appl. Math. Mech., 18 (2026), 1503–1530.</span>
+            </li>
+            <li>
+              <span class="pub-num">[7]</span>
+              <span class="pub-cite">Jiang, Huiling; <strong>Hu, Dongdong</strong>; Chen, Minghua; Liu, Hongliang. Convergence of an adaptive and conservative time-stepping scheme for the 2D nonlinear Schrödinger equation with wave operator. J. Comput. Appl. Math., 483 (2026), 117404.</span>
+            </li>
+            <li>
+              <span class="pub-num">[8]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Chen, Minghua; Jiang, Huiling; Huang, Haorong. Energy dissipation and maximum-bound principle of the variable-step L2-1σ scheme for the time-fractional Allen-Cahn equation with general nonlinear potential. J. Comput. Appl. Math., 475 (2026), 117054.</span>
+            </li>
+            <li>
+              <span class="pub-num">[9]</span>
+              <span class="pub-cite">Zhang, Wei; <strong>Hu, Dongdong</strong>; Cai, Wenjun; Wang, Yushun. Unconditional convergence of a linearly implicit energy-conserving scheme for the 2D NLSW equation. J. Comput. Appl. Math., 475 (2026), 117021.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pub-year">
+          <div class="pub-year-head">
+            <span class="year">2025</span>
+            <span class="pub-year-count"><span class="zh">2 篇</span><span class="en">2 papers</span></span>
+            <span class="pub-line"></span>
+          </div>
+          <ul class="pub-list">
+            <li>
+              <span class="pub-num">[10]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Huang, Haorong; Jiang, Huiling; Chen, Minghua. High-order asymptotically compatible energy-dissipation scheme for the time-fractional Swift-Hohenberg equation. J. Sci. Comput., 104 (2025), 55.</span>
+            </li>
+            <li>
+              <span class="pub-num">[11]</span>
+              <span class="pub-cite">Fu, Yayun; Qian, Xu; Song, Songhe; <strong>Hu, Dongdong</strong>. Linearly implicit and large time-stepping conservative exponential relaxation schemes for the nonlocal cubic Gross-Pitaevskii equation. Adv. Comput. Math., 51 (2025), 25.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pub-year">
+          <div class="pub-year-head">
+            <span class="year">2024</span>
+            <span class="pub-year-count"><span class="zh">6 篇</span><span class="en">6 papers</span></span>
+            <span class="pub-line"></span>
+          </div>
+          <ul class="pub-list">
+            <li>
+              <span class="pub-num">[12]</span>
+              <span class="pub-cite">Jiang, Huiling; <strong>Hu, Dongdong</strong>; Huang, Haorong; Liu, Hongliang. Linearly implicit schemes preserve the maximum bound principle and energy dissipation for the time-fractional Allen-Cahn equation. J. Sci. Comput., 101 (2024), 25.</span>
+            </li>
+            <li>
+              <span class="pub-num">[13]</span>
+              <span class="pub-cite">Yin, Fengli; <strong>Hu, Dongdong</strong>; Fu, Yayun. An efficient fourth-order structure-preserving scheme for the nonlocal Klein-Gordon-Schrödinger system. Comput. Math. Appl., 167 (2024), 123–133.</span>
+            </li>
+            <li>
+              <span class="pub-num">[14]</span>
+              <span class="pub-cite">Fu, Yayun; <strong>Hu, Dongdong</strong>; Cai, Wenjun; Wang, Yushun. A linearly-implicit structure-preserving exponential time differencing scheme for Hamiltonian PDEs. J. Comput. Math., 42 (2024), 1063–1079.</span>
+            </li>
+            <li>
+              <span class="pub-num">[15]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Kong, Linghua; Cai, Wenjun; Wang, Yushun. Fully decoupled, linear, and energy-preserving GSAV difference schemes for the nonlocal coupled sine-Gordon equations in multiple dimensions. Numer. Algorithms, 95 (2024), no. 4, 1953–1980.</span>
+            </li>
+            <li>
+              <span class="pub-num">[16]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>. Fully decoupled and high-order linearly implicit energy-preserving RK-GSAV methods for the coupled nonlinear wave equation. J. Comput. Appl. Math., 445 (2024), Paper No. 115836, 17 pp.</span>
+            </li>
+            <li>
+              <span class="pub-num">[17]</span>
+              <span class="pub-cite">Jiang, Huiling; <strong>Hu, Dongdong</strong>. Energy dissipation-preserving GSAV-Fourier-Galerkin spectral schemes for space-fractional nonlinear wave equations in multiple dimensions. Commun. Nonlinear Sci. Numer. Simul., 128 (2024), 107587.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pub-year">
+          <div class="pub-year-head">
+            <span class="year">2023</span>
+            <span class="pub-year-count"><span class="zh">2 篇</span><span class="en">2 papers</span></span>
+            <span class="pub-line"></span>
+          </div>
+          <ul class="pub-list">
+            <li>
+              <span class="pub-num">[18]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Jiang, Huiling; Xu, Zhuangzhi; Wang, Yushun. On convergence of a novel linear conservative scheme for the two-dimensional fractional nonlinear Schrödinger equation with wave operator. Comput. Math. Appl., 150 (2023), 254–266.</span>
+            </li>
+            <li>
+              <span class="pub-num">[19]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Fu, Yayun; Cai, Wenjun; Wang, Yushun. Unconditional convergence of conservative spectral Galerkin methods for the coupled fractional nonlinear Klein-Gordon-Schrödinger equations. J. Sci. Comput., 94 (2023), 70.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pub-year">
+          <div class="pub-year-head">
+            <span class="year">2022</span>
+            <span class="pub-year-count"><span class="zh">5 篇</span><span class="en">5 papers</span></span>
+            <span class="pub-line"></span>
+          </div>
+          <ul class="pub-list">
+            <li>
+              <span class="pub-num">[20]</span>
+              <span class="pub-cite">Fu, Yayun; <strong>Hu, Dongdong</strong>; Zhang, Gengen. Arbitrary high-order exponential integrators conservative schemes for the nonlinear Gross-Pitaevskii equation. Comput. Math. Appl., 121 (2022), 102–114.</span>
+            </li>
+            <li>
+              <span class="pub-num">[21]</span>
+              <span class="pub-cite">Fu, Yayun; Zhao, Yanmin; <strong>Hu, Dongdong</strong>. The Hamiltonian structure and fast energy-preserving algorithms for the fractional Klein-Gordon equation. Comput. Math. Appl., 113 (2022), 86–102.</span>
+            </li>
+            <li>
+              <span class="pub-num">[22]</span>
+              <span class="pub-cite">Xu, Zhuangzhi; Cai, Wenjun; <strong>Hu, Dongdong</strong>; Wang, Yushun. Exponential integrator preserving mass boundedness and energy conservation for nonlinear Schrödinger equation. Appl. Numer. Math., 173 (2022), 308–328.</span>
+            </li>
+            <li>
+              <span class="pub-num">[23]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cai, Wenjun; Gu, Xian-Ming; Wang, Yushun. Efficient energy preserving Galerkin-Legendre spectral methods for fractional nonlinear Schrödinger equation with wave operator. Appl. Numer. Math., 172 (2022), 608–628.</span>
+            </li>
+            <li>
+              <span class="pub-num">[24]</span>
+              <span class="pub-cite">Fu, Yayun; <strong>Hu, Dongdong</strong>; Xu, Zhuangzhi. High-order explicit conservative exponential integrator schemes for fractional Hamiltonian PDEs. Appl. Numer. Math., 172 (2022), 315–331.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pub-year">
+          <div class="pub-year-head">
+            <span class="year">2021</span>
+            <span class="pub-year-count"><span class="zh">5 篇</span><span class="en">5 papers</span></span>
+            <span class="pub-line"></span>
+          </div>
+          <ul class="pub-list">
+            <li>
+              <span class="pub-num">[25]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cai, Wenjun; Wang, Yushun. Two linearly implicit energy preserving exponential scalar auxiliary variable approaches for multi-dimensional fractional nonlinear Schrödinger equations. Appl. Math. Lett., 122 (2021), 107544.</span>
+            </li>
+            <li>
+              <span class="pub-num">[26]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Gong, Yuezheng; Wang, Yushun. On convergence of a structure preserving difference scheme for two-dimensional space-fractional nonlinear Schrödinger equation and its fast implementation. Comput. Math. Appl., 98 (2021), 10–23.</span>
+            </li>
+            <li>
+              <span class="pub-num">[27]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cai, Wenjun; Xu, Zhuangzhi; Bo, Yonghui; Wang, Yushun. Dissipation-preserving Fourier pseudo-spectral method for the space fractional nonlinear sine-Gordon equation with damping. Math. Comput. Simul., 188 (2021), 35–59.</span>
+            </li>
+            <li>
+              <span class="pub-num">[28]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cai, Wenjun; Fu, Yayun; Wang, Yushun. Fast dissipation-preserving difference scheme for nonlinear generalized wave equations with the integral fractional Laplacian. Commun. Nonlinear Sci. Numer. Simul., 99 (2021), 105786.</span>
+            </li>
+            <li>
+              <span class="pub-num">[29]</span>
+              <span class="pub-cite">Fu, Yayun; <strong>Hu, Dongdong</strong>; Wang, Yushun. High-order structure-preserving algorithms for the multi-dimensional fractional nonlinear Schrödinger equation based on the SAV approach. Math. Comput. Simul., 185 (2021), 238–255.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pub-year">
+          <div class="pub-year-head">
+            <span class="year">2020</span>
+            <span class="pub-year-count"><span class="zh">2 篇</span><span class="en">2 papers</span></span>
+            <span class="pub-line"></span>
+          </div>
+          <ul class="pub-list">
+            <li>
+              <span class="pub-num">[30]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cao, Xuenian. A fourth-order compact ADI scheme for two-dimensional Riesz space fractional nonlinear reaction-diffusion equation. Int. J. Comput. Math., 97 (2020), 1928–1948.</span>
+            </li>
+            <li>
+              <span class="pub-num">[31]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cai, Wenjun; Song, Yongzhong; Wang, Yushun. A fourth-order dissipation-preserving algorithm with fast implementation for space fractional nonlinear damped wave equations. Commun. Nonlinear Sci. Numer. Simul., 91 (2020), 105432.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pub-year">
+          <div class="pub-year-head">
+            <span class="year">2019</span>
+            <span class="pub-year-count"><span class="zh">1 篇</span><span class="en">1 paper</span></span>
+            <span class="pub-line"></span>
+          </div>
+          <ul class="pub-list">
+            <li>
+              <span class="pub-num">[32]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cao, Xuenian; Jiang, Huiling. The implicit midpoint method for two-side space fractional diffusion equation with a nonlinear source term. Math. Numer. Sin., 41 (2019), 295–307.</span>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
