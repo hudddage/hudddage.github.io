@@ -5,936 +5,1304 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>胡冬冬 | 硕士研究生导师 — 江西师范大学</title>
   <meta name="description" content="胡冬冬，江西师范大学数学与统计学院硕士研究生导师，研究方向为非线性偏微分方程数值解法、保结构算法、机器学习。 Dongdong Hu, Master's Supervisor at the School of Mathematics and Statistics, Jiangxi Normal University." />
+  <meta name="theme-color" content="#04151c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- 异步加载字体：Google Fonts 不可达时不会阻塞首屏渲染 -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@300;400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@300;400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   </noscript>
   <style>
     :root {
-      --primary: #1e3a5f;
-      --primary-light: #2d5483;
-      --accent: #c9a961;
-      --accent-soft: #e8d5a8;
-      --bg: #fafaf7;
-      --bg-warm: #f4f1ea;
-      --text: #2a2a2a;
-      --text-soft: #5a5a5a;
-      --text-light: #8a8a8a;
-      --border: #e0dcd0;
-      --shadow: 0 2px 12px rgba(30, 58, 95, 0.06);
-      --shadow-hover: 0 8px 24px rgba(30, 58, 95, 0.12);
+      --ink: #04151c;
+      --ink-2: #071f28;
+      --ink-3: #0d2f39;
+      --paper: #f3eee4;
+      --paper-light: #faf7f0;
+      --text: #243b3b;
+      --muted: #66736e;
+      --muted-dark: rgba(244, 239, 230, 0.62);
+      --line: rgba(8, 41, 47, 0.13);
+      --line-strong: rgba(8, 41, 47, 0.24);
+      --cyan: #70e4d2;
+      --cyan-deep: #1a8d84;
+      --coral: #ff785b;
+      --accent-ink: #b95039;
+      --display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", serif;
+      --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+      --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--ink); }
     body {
-      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-family: var(--sans);
+      background: var(--ink);
       color: var(--text);
-      background: var(--bg);
       line-height: 1.7;
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+    ::selection { background: var(--cyan); color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+    h1, h2, h3, h4 { font-weight: 500; font-family: var(--serif); color: var(--ink); }
+    em { font-style: italic; }
 
-    h1, h2, h3, h4 {
-      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
-      font-weight: 600;
-      color: var(--primary);
-      letter-spacing: 0.02em;
-    }
-
-    /* ====== 英文模式字体微调 ====== */
-    body.lang-en h1, body.lang-en h2, body.lang-en h3, body.lang-en h4 {
-      font-family: "Cormorant Garamond", "Noto Serif SC", serif;
-      letter-spacing: 0;
-    }
-
-    a { color: var(--primary); text-decoration: none; transition: color 0.2s; }
-    a:hover { color: var(--accent); }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    /* ==================================================
-       语言切换：双语 span + CSS 控制
-       ================================================== */
     .zh, .en { display: none; }
     body.lang-zh .zh { display: inline; }
     body.lang-zh .en { display: none; }
     body.lang-en .zh { display: none; }
     body.lang-en .en { display: inline; }
 
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    .skip-link {
+      position: fixed; top: -80px; left: 20px; z-index: 200;
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--paper); color: var(--ink);
+      font-family: var(--sans); font-size: 13px;
+      transition: top 0.2s var(--ease);
+    }
+    .skip-link:focus { top: 16px; }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    /* ============ Language switch ============ */
     .lang-switch {
-      position: fixed;
-      top: 20px;
-      right: 24px;
-      z-index: 100;
-      background: #fff;
-      border: 1px solid var(--border);
+      position: fixed; top: 22px; right: clamp(16px, 3vw, 34px); z-index: 100;
+      min-width: 62px; padding: 9px 15px;
+      border: 1px solid rgba(244, 239, 230, 0.24);
       border-radius: 999px;
-      padding: 6px 16px;
-      font-family: "Cormorant Garamond", "Noto Sans SC", serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--primary);
+      background: rgba(4, 21, 28, 0.36);
+      color: var(--paper);
+      font-family: var(--mono); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 2px 10px rgba(30, 58, 95, 0.10);
-      transition: all 0.25s;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .lang-switch:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+    .lang-switch.is-light {
+      background: rgba(250, 247, 240, 0.86);
+      color: var(--ink);
+      border-color: var(--line-strong);
+      box-shadow: 0 8px 26px rgba(4, 21, 28, 0.08);
+    }
+    .lang-switch.is-light:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    /* ============ Hero ============ */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 700px;
+      max-height: 1180px;
+      overflow: hidden;
+      background: #031118;
+      color: var(--paper);
+      isolation: isolate;
+      -webkit-user-select: none;
       user-select: none;
     }
-    .lang-switch:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 16px rgba(30, 58, 95, 0.22);
-    }
-    .lang-switch .en { font-family: "Noto Sans SC", sans-serif; }
-
-    /* ============ 顶部 Hero ============ */
-    .hero {
+    .hero__fallback {
+      position: absolute; inset: 0; z-index: 0; overflow: hidden;
       background:
-        radial-gradient(circle at 15% 30%, rgba(201, 169, 97, 0.12), transparent 45%),
-        radial-gradient(circle at 85% 70%, rgba(30, 58, 95, 0.10), transparent 45%),
-        linear-gradient(135deg, #fafaf7 0%, #f4f1ea 100%);
-      padding: 80px 0 64px;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-      overflow: hidden;
+        radial-gradient(circle at 74% 24%, rgba(67, 200, 183, 0.16), transparent 33%),
+        radial-gradient(circle at 18% 80%, rgba(255, 120, 91, 0.13), transparent 36%),
+        linear-gradient(140deg, #031118 0%, #06202a 53%, #04151c 100%);
     }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 40px;
-      right: -80px;
-      width: 320px;
-      height: 320px;
-      border: 1px solid rgba(201, 169, 97, 0.18);
-      border-radius: 50%;
+    .hero__fallback::before,
+    .hero__fallback::after {
+      content: ""; position: absolute; border-radius: 50%;
+      filter: blur(80px); will-change: transform;
+    }
+    .hero__fallback::before {
+      width: 62vmax; height: 62vmax; top: -24%; right: -16%;
+      background: radial-gradient(circle, rgba(79, 217, 200, 0.28), transparent 66%);
+      animation: fallback-drift-a 28s ease-in-out infinite alternate;
+    }
+    .hero__fallback::after {
+      width: 52vmax; height: 52vmax; bottom: -32%; left: -14%;
+      background: radial-gradient(circle, rgba(255, 120, 91, 0.2), transparent 67%);
+      animation: fallback-drift-b 34s ease-in-out infinite alternate;
+    }
+    @keyframes fallback-drift-a {
+      from { transform: translate3d(-4%, 2%, 0) scale(0.96) rotate(0deg); }
+      to { transform: translate3d(4%, -5%, 0) scale(1.08) rotate(10deg); }
+    }
+    @keyframes fallback-drift-b {
+      from { transform: translate3d(3%, -2%, 0) scale(1.03); }
+      to { transform: translate3d(-5%, 4%, 0) scale(0.93); }
+    }
+    .hero.has-webgl .hero__fallback::before,
+    .hero.has-webgl .hero__fallback::after { animation-play-state: paused; }
+    #flow-canvas {
+      position: absolute; inset: 0; z-index: 1;
+      display: block; width: 100%; height: 100%;
+      opacity: 0; transition: opacity 1.4s var(--ease);
       pointer-events: none;
     }
-    .hero::after {
-      content: "";
-      position: absolute;
-      bottom: -100px;
-      left: -60px;
-      width: 240px;
-      height: 240px;
-      border: 1px solid rgba(30, 58, 95, 0.08);
+    #flow-canvas.is-ready { opacity: 1; }
+    .hero__scrim {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(2, 13, 19, 0.84) 0%, rgba(2, 13, 19, 0.56) 33%, rgba(2, 13, 19, 0.1) 68%, rgba(2, 13, 19, 0.2) 100%),
+        linear-gradient(180deg, rgba(2, 13, 19, 0.46) 0%, transparent 26%, rgba(2, 13, 19, 0.28) 68%, rgba(2, 13, 19, 0.78) 100%);
+    }
+    .hero__grid {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0.72;
+      background-image:
+        linear-gradient(rgba(215, 246, 239, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(215, 246, 239, 0.045) 1px, transparent 1px);
+      background-size: clamp(48px, 5vw, 84px) clamp(48px, 5vw, 84px);
+      -webkit-mask-image: radial-gradient(ellipse at 58% 45%, #000 8%, transparent 80%);
+      mask-image: radial-gradient(ellipse at 58% 45%, #000 8%, transparent 80%);
+    }
+    .hero__top {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 4;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      max-width: 1560px; margin: 0 auto;
+      padding: 30px clamp(22px, 4vw, 56px);
+      padding-right: clamp(92px, 7vw, 130px);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      color: rgba(244, 239, 230, 0.82);
+      font-family: var(--mono); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .brand-mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border: 1px solid rgba(244, 239, 230, 0.28);
       border-radius: 50%;
+      font-family: var(--display); font-size: 17px; letter-spacing: -0.04em;
+      color: var(--cyan);
+    }
+    .brand-divider { width: 28px; height: 1px; background: rgba(244, 239, 230, 0.24); }
+    .hero-top-meta {
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(244, 239, 230, 0.46);
+      white-space: nowrap;
+    }
+    .hero-inner {
+      position: relative; z-index: 3;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      height: 100%; max-width: 1560px; margin: 0 auto;
+      padding: 146px clamp(22px, 4vw, 56px) 126px;
+    }
+    .hero-copy { max-width: 1180px; }
+    .portrait {
+      position: relative; width: 98px; height: 98px; margin-bottom: 26px;
+      display: grid; place-items: center; overflow: hidden; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(112, 228, 210, 0.32), rgba(255, 120, 91, 0.25));
+      box-shadow: 0 0 0 1px rgba(244, 239, 230, 0.24), 0 0 0 8px rgba(244, 239, 230, 0.035);
+    }
+    .portrait-monogram {
+      font-family: var(--serif); font-size: 34px; font-weight: 500; line-height: 1;
+      color: rgba(244, 239, 230, 0.9);
+    }
+    .portrait img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; filter: saturate(0.92) contrast(1.02);
+    }
+    .hero-kicker {
+      display: flex; align-items: center; gap: 11px;
+      color: var(--cyan);
+      font-family: var(--mono); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .kicker-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 14px rgba(112, 228, 210, 0.75);
+      flex: 0 0 auto;
+    }
+    .hero-name {
+      margin-top: 12px;
+      font-family: var(--serif); font-size: clamp(66px, 13vw, 170px);
+      font-weight: 500; line-height: 0.98; letter-spacing: 0.015em;
+      color: #f5f0e5;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.22);
+    }
+    body.lang-en .hero-name {
+      font-family: var(--display); font-weight: 500;
+      font-size: clamp(56px, 11vw, 152px); line-height: 0.92; letter-spacing: -0.02em;
+    }
+    .hero-latin {
+      display: block; margin-top: 2px;
+      font-family: var(--display); font-style: italic;
+      font-size: clamp(22px, 2.4vw, 38px); line-height: 1.1;
+      color: var(--cyan);
+    }
+    body.lang-en .hero-latin {
+      font-family: var(--serif); font-style: normal; letter-spacing: 0.12em;
+    }
+    .hero-position {
+      margin-top: 26px; max-width: 640px;
+      font-size: 15px; line-height: 1.78; color: rgba(244, 239, 230, 0.84);
+      letter-spacing: 0.015em;
+    }
+    .hero-position strong { color: #fffaf0; font-weight: 500; }
+    .hero-tagline {
+      margin-top: 12px;
+      font-family: var(--mono); font-size: 10px; line-height: 1.7;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(112, 228, 210, 0.79);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      min-height: 44px; padding: 11px 19px; border: 1px solid transparent;
+      border-radius: 999px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: transform 0.3s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-arrow { font-size: 15px; line-height: 1; transform: translateY(-1px); }
+    .btn-primary { background: var(--paper); color: var(--ink); }
+    .btn-primary:hover { background: var(--cyan); color: var(--ink); }
+    .btn-ghost {
+      border-color: rgba(244, 239, 230, 0.25); color: rgba(244, 239, 230, 0.9);
+      background: rgba(4, 21, 28, 0.18);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+    .hero-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 28px;
+      width: 100%; max-width: 1040px; margin-top: 36px; padding-top: 17px;
+      border-top: 1px solid rgba(244, 239, 230, 0.16);
+      color: rgba(244, 239, 230, 0.51);
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.13em; text-transform: uppercase;
+    }
+    .scroll-cue { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
+    .scroll-cue::before {
+      content: ""; width: 1px; height: 26px;
+      background: linear-gradient(180deg, var(--cyan), rgba(112, 228, 210, 0));
+      animation: scroll-pulse 2.6s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse {
+      0%, 100% { transform: scaleY(0.45); transform-origin: top; opacity: 0.4; }
+      50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    }
+    .hero-eq { color: rgba(244, 239, 230, 0.53); letter-spacing: 0.045em; text-transform: none; white-space: nowrap; }
+    .hero-hint {
+      color: rgba(244, 239, 230, 0.38); white-space: nowrap;
+      opacity: 0; transition: opacity 0.8s var(--ease);
+    }
+    .hero.has-webgl .hero-hint { opacity: 1; }
+    .hero-status { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; color: rgba(112, 228, 210, 0.75); }
+    .hero:not(.has-webgl) .hero-status { visibility: hidden; }
+    .status-dot {
+      width: 5px; height: 5px; border-radius: 50%; background: var(--cyan);
+      box-shadow: 0 0 10px rgba(112, 228, 210, 0.8);
+      animation: status-breathe 2.4s ease-in-out infinite;
+    }
+    @keyframes status-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+    /* ============ Paper sheet ============ */
+    .paper {
+      position: relative; z-index: 4;
+      margin-top: -58px;
+      border-radius: 30px 30px 0 0;
+      background:
+        radial-gradient(1100px 600px at 100% 0%, rgba(112, 228, 210, 0.075), transparent 60%),
+        radial-gradient(900px 700px at 0% 32%, rgba(255, 120, 91, 0.045), transparent 62%),
+        var(--paper);
+      box-shadow: 0 -34px 80px rgba(0, 0, 0, 0.32);
+    }
+    .paper::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+      opacity: 0.35;
+      background-image: radial-gradient(rgba(8, 41, 47, 0.22) 0.55px, transparent 0.6px);
+      background-size: 5px 5px;
+      mix-blend-mode: multiply;
+    }
+    .layout {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 224px minmax(0, 1fr);
+      gap: clamp(40px, 5vw, 78px);
+      max-width: 1500px; margin: 0 auto;
+      padding: 70px clamp(22px, 5vw, 64px) 96px;
+    }
+    .rail {
+      position: sticky; top: 38px; align-self: start;
+      display: flex; flex-direction: column;
+    }
+    .rail-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 16px; border-bottom: 1px solid var(--line-strong);
+    }
+    .rail-kicker {
+      font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+    }
+    .rail-count {
+      font-family: var(--display); font-size: 22px; line-height: 1;
+      color: var(--accent-ink);
+    }
+    .rail-nav { margin-top: 12px; border-left: 1px solid var(--line); }
+    .rail-nav a {
+      position: relative; display: grid; grid-template-columns: 31px 1fr; gap: 6px;
+      align-items: start; padding: 11px 0 11px 17px;
+      color: var(--muted);
+      transition: color 0.25s var(--ease);
+    }
+    .rail-nav a::before {
+      content: ""; position: absolute; left: -1px; top: 9px; bottom: 9px; width: 1px;
+      background: var(--accent-ink);
+      transform: scaleY(0); transform-origin: top;
+      transition: transform 0.25s var(--ease);
+    }
+    .rail-nav a:hover { color: var(--ink); }
+    .rail-nav a.is-active { color: var(--ink); }
+    .rail-nav a.is-active::before { transform: scaleY(1); }
+    .rail-num {
+      padding-top: 2px;
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em;
+      color: var(--muted);
+      transition: color 0.25s var(--ease);
+    }
+    .rail-nav a.is-active .rail-num { color: var(--accent-ink); }
+    .rail-label { font-family: var(--serif); font-size: 14.5px; line-height: 1.45; letter-spacing: 0.01em; }
+    .rail-foot { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .rail-top {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); transition: color 0.25s var(--ease);
+    }
+    .rail-top:hover { color: var(--accent-ink); }
+    .rail-top span { font-size: 13px; }
+    .rail-university {
+      margin-top: 20px;
+      font-family: var(--mono); font-size: 9px; line-height: 1.9; letter-spacing: 0.09em;
+      text-transform: uppercase; color: rgba(8, 41, 47, 0.38);
+    }
+
+    /* ============ Mobile index ============ */
+    .mobile-index { display: none; }
+
+    /* ============ Chapters ============ */
+    .chapters { min-width: 0; max-width: 980px; }
+    .chapter {
+      position: relative;
+      margin-top: 64px; padding-top: 52px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 28px;
+    }
+    .chapter:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+    .chapter::before {
+      content: attr(data-no);
+      position: absolute; top: 26px; right: 0;
+      font-family: var(--display); font-size: clamp(90px, 11vw, 150px); font-weight: 500;
+      line-height: 0.72; letter-spacing: -0.04em;
+      color: rgba(8, 41, 47, 0.055);
       pointer-events: none;
     }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 48px;
-      align-items: center;
-      position: relative;
-      z-index: 1;
+    .chapter:first-child::before { top: 0; }
+    .chapter-head { position: relative; z-index: 1; margin-bottom: 38px; }
+    .chapter-meta {
+      display: flex; align-items: center; gap: 14px;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.17em; text-transform: uppercase; color: var(--muted);
+    }
+    .chapter-no { color: var(--accent-ink); }
+    .chapter-rule { width: 38px; height: 1px; background: var(--line-strong); }
+    .chapter-title {
+      max-width: 780px; margin-top: 20px;
+      font-family: var(--serif); font-size: clamp(34px, 4vw, 52px);
+      font-weight: 500; line-height: 1.18; letter-spacing: 0.015em; color: var(--ink);
+    }
+    body.lang-en .chapter-title {
+      font-family: var(--display); font-weight: 500;
+      font-size: clamp(38px, 4.5vw, 62px); line-height: 1.02; letter-spacing: -0.01em;
     }
 
-    .avatar {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 20%;
-      box-shadow: 0 8px 28px rgba(30, 58, 95, 0.22);
-      background:
-        linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-    }
-
-    .hero-info .title-line {
-      font-family: "Cormorant Garamond", "Noto Serif SC", serif;
-      font-size: 18px;
-      color: var(--accent);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .hero-info h1 {
-      font-size: 52px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      line-height: 1.2;
-    }
-
-    .hero-info .subtitle {
-      font-size: 18px;
-      color: var(--text-soft);
-      margin-bottom: 24px;
-      font-weight: 400;
-    }
-
-    .hero-info .subtitle strong {
-      color: var(--primary);
-      font-weight: 500;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px 32px;
-      font-size: 14px;
-      color: var(--text-soft);
-    }
-    .hero-meta .meta-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .hero-meta .meta-icon {
-      width: 16px;
-      height: 16px;
-      color: var(--accent);
-    }
-
-    /* ============ 章节 ============ */
-    section {
-      padding: 64px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    section:last-of-type { border-bottom: none; }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-    .section-num {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 40px;
-      color: var(--accent);
-      font-weight: 600;
-      line-height: 1;
-    }
-    .section-title {
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1.2;
-    }
-    .section-en {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 14px;
-      color: var(--text-light);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-left: auto;
-    }
-    /* 英文模式下章节头已全英文，隐藏右上角重复标签 */
-    body.lang-en .section-en { display: none; }
-
-    /* ============ 研究方向 ============ */
+    /* ============ 01 Research ============ */
     .research-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(30px, 4.4vw, 62px);
+    }
+    .research-item {
+      display: grid; grid-template-columns: 33px minmax(0, 1fr); gap: 12px;
+      padding: 24px 0 28px; border-top: 1px solid var(--line);
+    }
+    .research-index {
+      padding-top: 6px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; color: var(--accent-ink);
+    }
+    .research-title {
+      font-family: var(--serif); font-size: 22px; font-weight: 500;
+      line-height: 1.45; letter-spacing: 0.01em; color: var(--ink);
+    }
+    body.lang-en .research-title { font-family: var(--display); font-size: 27px; line-height: 1.12; letter-spacing: 0; }
+    .research-body p {
+      margin-top: 10px; font-size: 14px; line-height: 1.9; color: var(--muted);
     }
 
-    .research-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 24px;
-      transition: all 0.3s;
-      position: relative;
+    /* ============ 02 Overview ============ */
+    .overview-layout {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(230px, 0.85fr);
+      gap: clamp(34px, 4.5vw, 62px); align-items: start;
     }
-    .research-card::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 24px;
-      width: 3px;
-      height: calc(100% - 48px);
-      background: var(--accent);
-      border-radius: 0 2px 2px 0;
-      opacity: 0;
-      transition: opacity 0.3s;
+    .overview-lead {
+      padding-bottom: 26px; border-bottom: 1px solid var(--line);
+      font-family: var(--serif); font-size: clamp(20px, 2.1vw, 26px);
+      line-height: 1.72; letter-spacing: 0.005em; color: var(--ink);
     }
-    .research-card:hover {
-      box-shadow: var(--shadow-hover);
-      transform: translateY(-2px);
+    body.lang-en .overview-lead { font-family: var(--display); font-size: clamp(24px, 2.5vw, 32px); line-height: 1.34; letter-spacing: 0; }
+    .overview-lead strong { color: var(--accent-ink); font-weight: 600; }
+    .focus-list { margin-top: 22px; }
+    .focus-list li {
+      display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px;
+      padding: 12px 0; border-bottom: 1px dashed var(--line);
+      font-size: 14px; line-height: 1.8; color: var(--text);
     }
-    .research-card:hover::before { opacity: 1; }
+    .focus-list li:last-child { border-bottom: 0; }
+    .focus-list .focus-num {
+      padding-top: 2px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--muted);
+    }
+    .overview-notes { padding-top: 4px; }
+    .overview-note { padding: 0 0 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .overview-note:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .note-label {
+      display: block; margin-bottom: 10px;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-ink);
+    }
+    .overview-note p { font-size: 13.5px; line-height: 1.95; color: var(--muted); }
+    .overview-note em { color: var(--ink); }
+    .overview-note strong { color: var(--ink); font-weight: 500; }
 
-    .research-card .num {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 24px;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 8px;
+    /* ============ 03 Projects ============ */
+    .project-table { width: 100%; border-collapse: collapse; }
+    .project-table th {
+      padding: 0 14px 14px 0; border-bottom: 1px solid var(--line-strong);
+      text-align: left; vertical-align: bottom;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
     }
-    .research-card h3 {
-      font-size: 17px;
-      margin-bottom: 10px;
-      line-height: 1.4;
+    .project-table td {
+      padding: 21px 14px 21px 0; border-bottom: 1px solid var(--line);
+      vertical-align: top; font-size: 13.5px; line-height: 1.7; color: var(--text);
     }
-    .research-card p {
-      font-size: 14px;
-      color: var(--text-soft);
-      line-height: 1.7;
+    .project-table tr:last-child td { border-bottom: 0; }
+    .project-table th:last-child, .project-table td:last-child { padding-right: 0; }
+    .project-table .col-name { width: 49%; }
+    .project-table .col-source { width: 27%; }
+    .project-table .col-role { width: 11%; }
+    .project-table .col-amount { width: 13%; white-space: nowrap; }
+    .project-title {
+      font-family: var(--serif); font-size: 17px; line-height: 1.6; color: var(--ink);
+      letter-spacing: 0.005em;
     }
+    .project-amount { font-family: var(--display); font-size: 21px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+    .project-amount .zh, .project-amount .en { display: inline; }
+    .project-table .en { font-family: var(--sans); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      justify-self: start;
+      padding: 3px 9px; border: 1px solid var(--line-strong); border-radius: 999px;
+      font-family: var(--mono); font-size: 9px; line-height: 1.6; letter-spacing: 0.02em;
+      color: var(--text); white-space: normal;
+    }
+    .pill-national { border-color: rgba(185, 80, 57, 0.35); color: var(--accent-ink); }
+    .pill-role { border-color: rgba(26, 141, 132, 0.38); color: var(--cyan-deep); }
+    .pill-join { border-color: var(--line-strong); color: var(--muted); }
+    .fund-text { display: block; line-height: 1.8; color: var(--muted); font-size: 12.5px; }
+    .mobile-label { display: none; }
 
-    /* ============ 项目表格 ============ */
-    .projects-table {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
+    /* ============ 04 Awards ============ */
+    .award-row {
+      display: grid; grid-template-columns: 154px minmax(0, 1fr);
+      gap: 30px; align-items: start; padding: 27px 0;
+      border-top: 1px solid var(--line);
     }
-    .projects-table table {
-      width: 100%;
-      border-collapse: collapse;
+    .award-row:last-child { border-bottom: 1px solid var(--line); }
+    .award-date {
+      display: flex; align-items: baseline; gap: 8px;
+      font-family: var(--display); font-size: 32px; font-weight: 500;
+      line-height: 1; color: var(--accent-ink); white-space: nowrap;
     }
-    .projects-table th,
-    .projects-table td {
-      padding: 16px 18px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 14px;
+    .award-date .award-sep { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.04em; }
+    .award-title {
+      font-family: var(--serif); font-size: 22px; font-weight: 500;
+      line-height: 1.55; letter-spacing: 0.01em; color: var(--ink);
     }
-    .projects-table th {
-      background: var(--bg-warm);
-      font-weight: 600;
-      color: var(--primary);
-      font-size: 13px;
-      letter-spacing: 0.04em;
-    }
-    .projects-table tr:last-child td { border-bottom: none; }
-    .projects-table tr:hover td { background: rgba(201, 169, 97, 0.04); }
+    body.lang-en .award-title { font-family: var(--display); font-size: 27px; line-height: 1.18; letter-spacing: 0; }
+    .award-org { margin-top: 7px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-    .badge-host {
-      background: rgba(30, 58, 95, 0.10);
-      color: var(--primary);
-    }
-    .badge-join {
-      background: rgba(140, 140, 140, 0.10);
-      color: var(--text-soft);
-    }
-    .badge-nat {
-      background: rgba(201, 169, 97, 0.18);
-      color: #8a6d2a;
-    }
-
-    /* ============ 奖励列表 ============ */
-    .awards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .award {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 20px 22px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      transition: all 0.3s;
-    }
-    .award:hover {
-      box-shadow: var(--shadow);
-      border-color: var(--accent-soft);
-    }
-    .award-icon {
-      flex-shrink: 0;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-soft) 100%);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-    .award-content .time {
-      font-family: "Cormorant Garamond", serif;
-      color: var(--accent);
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .award-content .name {
-      font-weight: 500;
-      font-size: 15px;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-    .award-content .org {
-      font-size: 13px;
-      color: var(--text-light);
-    }
-
-    /* ============ 招生 ============ */
-    .recruit {
+    /* ============ 05 Recruiting ============ */
+    .recruit-panel {
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(210px, 0.78fr);
+      gap: clamp(30px, 4vw, 52px);
+      padding: clamp(30px, 4.4vw, 56px);
       background:
-        linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-      color: #fff;
-      border-radius: 8px;
-      padding: 40px 44px;
-      position: relative;
-      overflow: hidden;
+        linear-gradient(125deg, rgba(7, 31, 40, 0.94), rgba(13, 47, 57, 0.92)),
+        var(--ink);
+      color: var(--paper);
+      border: 1px solid rgba(244, 239, 230, 0.08);
     }
-    .recruit::before {
-      content: "";
-      position: absolute;
-      top: -50px;
-      right: -50px;
-      width: 220px;
-      height: 220px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 50%;
+    .recruit-panel::before {
+      content: ""; position: absolute; width: 480px; height: 480px; right: -150px; top: -190px;
+      border: 1px solid rgba(112, 228, 210, 0.18); border-radius: 50%;
     }
-    .recruit h2 {
-      color: #fff;
-      font-size: 26px;
-      margin-bottom: 18px;
-      position: relative;
+    .recruit-panel::after {
+      content: ""; position: absolute; width: 700px; height: 700px; right: -260px; top: -300px;
+      border: 1px solid rgba(112, 228, 210, 0.07); border-radius: 50%; pointer-events: none;
     }
-    .recruit-stats {
-      display: flex;
-      gap: 48px;
-      margin: 28px 0;
-      position: relative;
+    .recruit-copy, .recruit-stats { position: relative; z-index: 1; }
+    .panel-kicker {
+      display: block; margin-bottom: 20px;
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--cyan);
     }
-    .recruit-stat .num {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 44px;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
+    .recruit-title {
+      font-family: var(--serif); font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 500; line-height: 1.4; letter-spacing: 0.01em; color: var(--paper);
     }
-    .recruit-stat .label {
-      font-size: 14px;
-      opacity: 0.85;
-      margin-top: 6px;
+    body.lang-en .recruit-title { font-family: var(--display); font-size: clamp(32px, 3.8vw, 48px); line-height: 1.05; }
+    .recruit-copy p { margin-top: 22px; font-size: 13.5px; line-height: 1.95; color: rgba(244, 239, 230, 0.72); }
+    .recruit-copy strong { color: var(--cyan); font-weight: 500; }
+    .recruit-link {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 24px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--paper); border-bottom: 1px solid rgba(244, 239, 230, 0.35); padding-bottom: 4px;
+      transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
     }
-    .recruit p {
-      font-size: 15px;
-      opacity: 0.92;
-      line-height: 1.85;
-      position: relative;
+    .recruit-link:hover { color: var(--cyan); border-color: var(--cyan); }
+    .recruit-stats { display: grid; align-content: start; gap: 0; }
+    .recruit-stat { padding: 15px 0 17px; border-top: 1px solid rgba(244, 239, 230, 0.18); }
+    .recruit-stat:last-child { padding-bottom: 0; }
+    .stat-number {
+      display: block; font-family: var(--display); font-size: 49px; font-weight: 500;
+      line-height: 0.95; letter-spacing: -0.02em; color: var(--paper);
     }
-
-    /* ============ 联系方式 ============ */
-    .contact-card {
-      background: var(--bg-warm);
-      border-radius: 8px;
-      padding: 32px 36px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-      margin-top: 24px;
-    }
-    .contact-item .label {
-      font-size: 12px;
-      color: var(--text-light);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .contact-item .value {
-      font-size: 16px;
-      color: var(--primary);
-      font-weight: 500;
+    .stat-number sup { font-size: 0.42em; vertical-align: super; color: var(--cyan); margin-left: 2px; }
+    .stat-label {
+      display: block; margin-top: 8px;
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.09em;
+      text-transform: uppercase; color: rgba(244, 239, 230, 0.48);
     }
 
-    /* ============ 发表论文 ============ */
-    .pub-block {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 24px 32px 22px;
+    /* ============ 06 Contact ============ */
+    .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 58px); }
+    .contact-item { padding: 20px 0 22px; border-top: 1px solid var(--line); }
+    .contact-label {
+      display: block; margin-bottom: 10px;
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
     }
-    .pub-head {
-      display: flex;
-      align-items: baseline;
-      gap: 8px 16px;
-      flex-wrap: wrap;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+    .contact-value {
+      display: block; font-family: var(--serif); font-size: 21px; font-weight: 400;
+      line-height: 1.55; color: var(--ink); overflow-wrap: anywhere;
     }
+    .contact-item.is-email .contact-value { font-family: var(--display); font-size: clamp(24px, 2.5vw, 32px); letter-spacing: 0.01em; }
+    .contact-value a { border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; transition: color 0.25s var(--ease), border-color 0.25s var(--ease); }
+    .contact-value a:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+
+    /* ============ 07 Publications ============ */
+    .pub-block { position: relative; }
+    .pub-head { display: flex; justify-content: flex-end; padding: 0 0 16px; border-bottom: 1px solid var(--line-strong); }
     .pub-meta {
-      font-size: 13px;
-      color: var(--text-light);
-      letter-spacing: 0.02em;
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted);
     }
-    .pub-year { margin-top: 22px; }
-    .pub-year-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 4px;
-    }
+    .pub-year { margin-top: 48px; }
+    .pub-year-head { display: flex; align-items: baseline; gap: 16px; padding-bottom: 13px; border-bottom: 1px solid var(--line-strong); }
     .pub-year-head .year {
-      font-family: "Cormorant Garamond", "Noto Serif SC", serif;
-      font-size: 26px;
-      font-weight: 600;
-      line-height: 1;
-      color: var(--accent);
+      font-family: var(--display); font-size: clamp(48px, 5.6vw, 68px); font-weight: 500;
+      line-height: 0.82; letter-spacing: -0.03em; color: var(--ink);
     }
     .pub-year-count {
-      font-size: 12px;
-      color: var(--text-light);
-      letter-spacing: 0.06em;
-      white-space: nowrap;
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--muted); white-space: nowrap;
     }
-    .pub-line {
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .pub-line { flex: 1; height: 1px; background: var(--line); transform: translateY(-4px); }
     .pub-list { list-style: none; }
     .pub-list li {
-      display: flex;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px dashed rgba(224, 220, 208, 0.75);
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--text-soft);
+      display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 11px;
+      padding: 15px 0 16px; border-bottom: 1px solid var(--line);
+      font-size: 13.5px; line-height: 1.78; color: var(--text);
     }
-    .pub-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .pub-list li:last-child { border-bottom: 0; padding-bottom: 0; }
     .pub-num {
-      flex: 0 0 34px;
-      font-family: "Cormorant Garamond", "Noto Sans SC", serif;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.7;
-      color: var(--accent);
-      white-space: nowrap;
+      padding-top: 2px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.02em; color: var(--accent-ink);
     }
-    .pub-cite { flex: 1; min-width: 0; }
-    .pub-cite strong { color: var(--primary); font-weight: 600; }
+    .pub-cite { min-width: 0; }
+    .pub-cite strong { color: var(--ink); font-weight: 600; }
+    .pub-cite .zh, .pub-cite .en { display: inline; }
+
+    /* ============ Footer ============ */
+    .site-footer {
+      position: relative; z-index: 4;
+      background: var(--ink); color: rgba(244, 239, 230, 0.52);
+      border-top: 1px solid rgba(244, 239, 230, 0.09);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 22px;
+      max-width: 1500px; margin: 0 auto;
+      padding: 30px clamp(22px, 5vw, 64px);
+    }
+    .footer-identity { display: flex; align-items: center; gap: 14px; }
+    .footer-mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border: 1px solid rgba(244, 239, 230, 0.25); border-radius: 50%;
+      font-family: var(--display); font-size: 16px; color: var(--cyan);
+    }
+    .footer-name { font-family: var(--serif); font-size: 15px; color: var(--paper); }
+    .footer-note { font-family: var(--mono); font-size: 9px; line-height: 1.8; letter-spacing: 0.09em; text-transform: uppercase; }
+    .footer-top {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(244, 239, 230, 0.45); transition: color 0.25s var(--ease);
+    }
+    .footer-top:hover { color: var(--cyan); }
 
     /* ============ Responsive ============ */
-    @media (max-width: 768px) {
-      .container { padding: 0 20px; }
-      .hero { padding: 48px 0 40px; }
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        justify-items: center;
-        gap: 28px;
+    @media (max-width: 1180px) {
+      .layout { grid-template-columns: 192px minmax(0, 1fr); gap: 40px; }
+      .rail-label { font-size: 13.5px; }
+    }
+    @media (max-width: 920px) {
+      .hero-hint { display: none; }
+      .paper { margin-top: -46px; border-radius: 23px 23px 0 0; }
+      .layout { display: block; padding: 0 0 72px; }
+      .rail { display: none; }
+      .mobile-index {
+        display: block; position: sticky; top: 0; z-index: 50;
+        margin: 0; padding: 0 clamp(82px, 12vw, 104px) 0 0;
+        background: rgba(243, 238, 228, 0.9);
+        border-bottom: 1px solid var(--line);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
       }
-      .avatar { width: 140px; height: 140px; }
-      .hero-info h1 { font-size: 36px; }
-      .hero-meta { justify-content: center; }
-      section { padding: 44px 0; }
-      .section-header { flex-wrap: wrap; }
-      .section-en { width: 100%; margin-left: 0; margin-top: 4px; }
-      .recruit { padding: 28px 24px; }
-      .recruit-stats { gap: 24px; }
-      .recruit-stat .num { font-size: 32px; }
-      .projects-table { overflow-x: auto; }
-      .projects-table table { min-width: 600px; }
-      .lang-switch { top: 12px; right: 14px; padding: 5px 13px; font-size: 12px; }
-      .pub-block { padding: 22px 20px 18px; }
-      .pub-year-head .year { font-size: 23px; }
-      .pub-list li { font-size: 13px; gap: 8px; }
-      .pub-num { flex-basis: 30px; font-size: 13px; }
+      .mobile-index-track {
+        display: flex; align-items: center; gap: 23px;
+        padding: 15px 0 15px 22px;
+        overflow-x: auto; scrollbar-width: none;
+        -ms-overflow-style: none; white-space: nowrap;
+      }
+      .mobile-index-track::-webkit-scrollbar { display: none; }
+      .mobile-index a {
+        position: relative; display: inline-flex; align-items: baseline; gap: 7px; flex: 0 0 auto;
+        font-family: var(--serif); font-size: 13px; color: var(--muted);
+        transition: color 0.25s var(--ease);
+      }
+      .mobile-index a::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px;
+        background: var(--accent-ink); transform: scaleX(0); transform-origin: left;
+        transition: transform 0.25s var(--ease);
+      }
+      .mobile-index a.is-active { color: var(--ink); }
+      .mobile-index a.is-active::after { transform: scaleX(1); }
+      .mobile-index .m-num { font-family: var(--mono); font-size: 9px; color: var(--accent-ink); }
+      .chapters { max-width: none; padding: 42px 22px 0; }
+      .chapter { scroll-margin-top: 82px; }
+      .chapter::before { font-size: clamp(80px, 18vw, 124px); }
+      body.lang-en .chapter-something { font-size: inherit; }
+    }
+    @media (max-width: 720px) {
+      .lang-switch { top: 13px; right: 13px; min-width: 54px; padding: 7px 11px; font-size: 9px; }
+      .hero { min-height: 630px; }
+      .hero__top { padding-top: 22px; padding-bottom: 20px; padding-right: 82px; }
+      .brand { font-size: 9px; gap: 9px; }
+      .brand-mark { width: 28px; height: 28px; font-size: 15px; }
+      .brand-divider { width: 18px; }
+      .hero-top-meta { display: none; }
+      .hero-inner { padding-top: 106px; padding-bottom: 96px; }
+      .portrait { width: 76px; height: 76px; margin-bottom: 20px; }
+      .portrait-monogram { font-size: 27px; }
+      .hero-kicker { font-size: 9px; letter-spacing: 0.13em; }
+      .hero-name { font-size: clamp(62px, 15vw, 104px); }
+      body.lang-en .hero-name { font-size: clamp(52px, 13.5vw, 90px); }
+      .hero-latin { font-size: clamp(20px, 5vw, 28px); }
+      .hero-position { margin-top: 20px; font-size: 13px; line-height: 1.72; }
+      .hero-tagline { margin-top: 10px; font-size: 8.5px; letter-spacing: 0.06em; }
+      .hero-actions { margin-top: 23px; gap: 9px; }
+      .btn { min-height: 40px; padding: 9px 15px; font-size: 9px; }
+      .hero-foot { margin-top: 26px; padding-top: 13px; font-size: 8.5px; }
+      .hero-eq, .hero-hint, .hero-status { display: none; }
+      .hero__grid { background-size: 54px 54px; opacity: 0.55; }
+      .chapters { padding-top: 34px; }
+      .chapter { margin-top: 48px; padding-top: 38px; }
+      .chapter-head { margin-bottom: 30px; }
+      .chapter::before { top: 17px; font-size: 92px; }
+      .chapter:first-child::before { top: -4px; }
+      .chapter-meta { font-size: 8.5px; gap: 10px; }
+      .chapter-rule { width: 26px; }
+      .chapter-title { margin-top: 16px; font-size: clamp(31px, 7.4vw, 40px); }
+      body.lang-en .chapter-title { font-size: clamp(34px, 8.2vw, 44px); }
+      .research-grid { grid-template-columns: 1fr; }
+      .research-item { padding: 20px 0 22px; }
+      .research-title { font-size: 20px; }
+      body.lang-en .research-title { font-size: 24px; }
+      .overview-layout { grid-template-columns: 1fr; gap: 30px; }
+      .overview-lead { font-size: 19px; padding-bottom: 20px; }
+      body.lang-en .overview-lead { font-size: 24px; }
+      .focus-list { margin-top: 14px; }
+      .overview-notes { padding-top: 0; }
+      .overview-note { padding-bottom: 20px; margin-bottom: 20px; }
+      .overview-note p { font-size: 13px; }
+      .project-table thead { display: none; }
+      .project-table, .project-table tbody, .project-table tr, .project-table td { display: block; width: 100%; }
+      .project-table tr { padding: 18px 0 19px; border-bottom: 1px solid var(--line); }
+      .project-table tr:last-child { border-bottom: 0; }
+      .project-table td {
+        display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px;
+        padding: 3px 0; border: 0; font-size: 13px;
+      }
+      .project-table td:first-child { margin-bottom: 8px; }
+      .project-table .col-name, .project-table .col-source, .project-table .col-role, .project-table .col-amount { width: auto; white-space: normal; }
+      .project-table .col-amount { white-space: normal; }
+      .project-title { font-size: 16px; }
+      .project-amount { font-size: 19px; }
+      .mobile-label {
+        display: block; padding-top: 4px;
+        font-family: var(--mono); font-size: 8.5px; line-height: 1.6; letter-spacing: 0.06em;
+        text-transform: uppercase; color: var(--muted);
+      }
+      .award-row { grid-template-columns: 1fr; gap: 7px; padding: 20px 0 22px; }
+      .award-date { font-size: 28px; }
+      .award-title { font-size: 20px; }
+      body.lang-en .award-title { font-size: 25px; }
+      .recruit-panel { grid-template-columns: 1fr; gap: 25px; }
+      .recruit-panel::before { width: 330px; height: 330px; right: -150px; top: -180px; }
+      .recruit-title { font-size: 29px; }
+      body.lang-en .recruit-title { font-size: 34px; }
+      .recruit-copy p { font-size: 13px; }
+      .recruit-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+      .recruit-stat { padding: 14px 10px 0 0; border-top: 1px solid rgba(244, 239, 230, 0.18); }
+      .recruit-stat:last-child { padding-bottom: 0; }
+      .stat-number { font-size: 37px; }
+      .stat-label { font-size: 7.5px; line-height: 1.6; letter-spacing: 0.03em; }
+      .contact-grid { grid-template-columns: 1fr; column-gap: 0; }
+      .contact-item { padding: 18px 0 20px; }
+      .contact-value { font-size: 20px; }
+      .contact-item.is-email .contact-value { font-size: 27px; }
+      .pub-year { margin-top: 38px; }
+      .pub-year-head { gap: 11px; }
+      .pub-year-head .year { font-size: 46px; }
+      .pub-year-count { font-size: 8px; }
+      .pub-list li { grid-template-columns: 35px minmax(0, 1fr); gap: 8px; padding: 13px 0 14px; font-size: 12.5px; line-height: 1.75; }
+      .pub-num { font-size: 8.5px; }
+      .site-footer { margin-top: 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 14px; padding-top: 26px; padding-bottom: 28px; }
+    }
+    @media (max-width: 420px) {
+      .hero-inner { padding-bottom: 90px; }
+      .hero-foot { margin-top: 22px; }
+      .mobile-index-track { padding-left: 18px; padding-right: 0; gap: 19px; }
+      .chapters { padding-left: 18px; padding-right: 18px; }
+      .recruit-panel { padding: 26px 22px; }
+      .contact-item.is-email .contact-value { font-size: 24px; }
+    }
+    @media (max-height: 820px) and (min-width: 721px) {
+      .hero-inner { padding-top: 110px; padding-bottom: 106px; }
+      .portrait { width: 76px; height: 76px; margin-bottom: 17px; }
+      .portrait-monogram { font-size: 28px; }
+      .hero-name { font-size: clamp(64px, 15vh, 128px); }
+      body.lang-en .hero-name { font-size: clamp(56px, 14vh, 118px); }
+      .hero-latin { font-size: 25px; }
+      .hero-position { margin-top: 18px; font-size: 13.5px; }
+      .hero-actions { margin-top: 21px; }
+      .hero-foot { margin-top: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+      .hero-hint, .hero-status { display: none; }
     }
   </style>
 </head>
 <body class="lang-zh">
+  <a class="skip-link" href="#research"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
 
-  <!-- ============ 语言切换按钮 ============ -->
-  <button class="lang-switch" id="langSwitch" aria-label="Switch language">
-    <span class="zh">EN</span>
-    <span class="en">中文</span>
+  <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch language">
+    <span class="zh">EN</span><span class="en">中文</span>
   </button>
 
   <!-- ============ Hero ============ -->
-  <header class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <img class="avatar" src="avatar.png" alt="胡冬冬 / Dongdong Hu" />
-        <div class="hero-info">
-          <div class="title-line">Mathematical Sciences</div>
-          <h1><span class="zh">胡冬冬</span><span class="en">Dongdong Hu</span></h1>
-          <p class="subtitle">
-            <strong><span class="zh">江西师范大学</span><span class="en">Jiangxi Normal University</span></strong>
-            <span class="zh">数学与统计学院 · 硕士研究生导师 · 副教授</span>
-            <span class="en">School of Mathematics and Statistics · Master's Supervisor · Associate Professor</span>
-          </p>
-          <div class="hero-meta">
-            <span class="meta-item">
-              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
-              <span class="zh">理学博士</span>
-              <span class="en">Ph.D. in Science</span>
-            </span>
-            <span class="meta-item">
-              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <a href="mailto:hudongdong@jxnu.edu.cn">hudongdong@jxnu.edu.cn</a>
-            </span>
-          </div>
+  <header class="hero" id="top">
+    <div class="hero__fallback" aria-hidden="true"></div>
+    <canvas id="flow-canvas" aria-hidden="true"></canvas>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+
+    <div class="hero__top">
+      <a class="brand" href="#top" aria-label="胡冬冬 / Dongdong Hu">
+        <span class="brand-mark">HD</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span><span class="zh">胡冬冬 · 计算数学</span><span class="en">Dongdong Hu · Computational Mathematics</span></span>
+      </a>
+      <div class="hero-top-meta" aria-hidden="true">JXNU / School of Mathematics &amp; Statistics</div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="portrait">
+          <span class="portrait-monogram" aria-hidden="true">胡</span>
+          <img src="avatar.png" alt="胡冬冬 / Dongdong Hu" onerror="this.style.display='none'" />
         </div>
+        <p class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span class="zh">计算数学 · 偏微分方程数值解</span>
+          <span class="en">Computational Mathematics · Numerical PDEs</span>
+        </p>
+        <h1 class="hero-name">
+          <span class="zh">胡冬冬</span>
+          <span class="en">Dongdong Hu</span>
+        </h1>
+        <span class="hero-latin">
+          <span class="zh">Dongdong Hu</span>
+          <span class="en">胡冬冬</span>
+        </span>
+        <p class="hero-position">
+          <span class="zh"><strong>江西师范大学</strong> 数学与统计学院<br />副教授 · 硕士研究生导师</span>
+          <span class="en"><strong>Jiangxi Normal University</strong> · School of Mathematics and Statistics<br />Associate Professor · Master's Supervisor</span>
+        </p>
+        <p class="hero-tagline">
+          <span class="zh">结构保持算法 · 自适应时间步 · 科学计算可视化</span>
+          <span class="en">Structure-preserving methods · Adaptive time stepping · Scientific computing</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#research">
+            <span class="zh">浏览栏目</span><span class="en">Explore</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="btn btn-ghost" href="#publications">
+            <span class="zh">发表论文</span><span class="en">Publications</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-foot" aria-hidden="true">
+        <span class="scroll-cue"><span class="zh">向下浏览</span><span class="en">Scroll to explore</span></span>
+        <span class="hero-eq">∂u/∂t + (u·∇)u = −∇p + νΔu &nbsp;·&nbsp; ∇·u = 0</span>
+        <span class="hero-hint"><span class="zh">拖动鼠标扰动流场</span><span class="en">Drag to stir the flow</span></span>
+        <span class="hero-status"><span class="status-dot"></span> LIVE · 2D NAVIER–STOKES</span>
       </div>
     </div>
   </header>
 
-  <!-- ============ 研究方向 ============ -->
-  <section>
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">01</span>
-        <h2 class="section-title"><span class="zh">研究方向</span><span class="en">Research Interests</span></h2>
-        <span class="section-en">Research Interests</span>
+  <!-- ============ Content sheet ============ -->
+  <main class="paper" id="main">
+    <nav class="mobile-index" aria-label="栏目导航 / Section navigation">
+      <div class="mobile-index-track">
+        <a href="#research" class="is-active"><span class="m-num">01</span><span class="zh">研究方向</span><span class="en">Research</span></a>
+        <a href="#overview"><span class="m-num">02</span><span class="zh">成果简介</span><span class="en">Overview</span></a>
+        <a href="#projects"><span class="m-num">03</span><span class="zh">科研项目</span><span class="en">Projects</span></a>
+        <a href="#awards"><span class="m-num">04</span><span class="zh">奖励荣誉</span><span class="en">Awards</span></a>
+        <a href="#recruiting"><span class="m-num">05</span><span class="zh">招生</span><span class="en">Recruiting</span></a>
+        <a href="#contact"><span class="m-num">06</span><span class="zh">联系</span><span class="en">Contact</span></a>
+        <a href="#publications"><span class="m-num">07</span><span class="zh">论文</span><span class="en">Publications</span></a>
       </div>
-      <div class="research-grid">
-        <div class="research-card">
-          <div class="num">01</div>
-          <h3>
-            <span class="zh">哈密尔顿系统保结构算法</span>
-            <span class="en">Structure-Preserving Algorithms for Hamiltonian Systems</span>
-          </h3>
-          <p>
-            <span class="zh">高精度时间步保结构算法、时间步自适应算法、先验/后验误差估计。</span>
-            <span class="en">High-order structure-preserving time integrators, adaptive time-stepping, and a priori / a posteriori error estimates.</span>
-          </p>
-        </div>
-        <div class="research-card">
-          <div class="num">02</div>
-          <h3>
-            <span class="zh">非局部非线性偏微分方程数值解法</span>
-            <span class="en">Numerical Methods for Nonlocal Nonlinear PDEs</span>
-          </h3>
-          <p>
-            <span class="zh">非局部 Klein–Gordon–Schrödinger 方程、波动方程等非局部模型的数值方法。</span>
-            <span class="en">Numerical methods for nonlocal models such as nonlocal Klein–Gordon–Schrödinger equations and wave equations.</span>
-          </p>
-        </div>
-        <div class="research-card">
-          <div class="num">03</div>
-          <h3>
-            <span class="zh">相场方程数值解法</span>
-            <span class="en">Numerical Methods for Phase-Field Equations</span>
-          </h3>
-          <p>
-            <span class="zh">相场模型的保结构离散、能量稳定性分析与高效求解。</span>
-            <span class="en">Structure-preserving discretizations, energy-stability analysis, and efficient solvers for phase-field models.</span>
-          </p>
-        </div>
-        <div class="research-card">
-          <div class="num">04</div>
-          <h3>
-            <span class="zh">流体方程数值解法</span>
-            <span class="en">Numerical Methods for Fluid Equations</span>
-          </h3>
-          <p>
-            <span class="zh">带时间记忆效应的 Navier–Stokes 方程等流体模型的高精度算法。</span>
-            <span class="en">High-accuracy algorithms for fluid models such as Navier–Stokes equations with time-memory effects.</span>
-          </p>
-        </div>
-        <div class="research-card">
-          <div class="num">05</div>
-          <h3>
-            <span class="zh">机器学习</span>
-            <span class="en">Machine Learning</span>
-          </h3>
-          <p>
-            <span class="zh">物理信息神经网络（PINN）等机器学习方法在 PDE 求解中的应用。</span>
-            <span class="en">Applications of machine-learning methods, including physics-informed neural networks (PINN), to PDEs.</span>
-          </p>
-        </div>
-        <div class="research-card">
-          <div class="num">06</div>
-          <h3>
-            <span class="zh">有界/无界区域谱方法</span>
-            <span class="en">Spectral Methods on Bounded/Unbounded Domains</span>
-          </h3>
-          <p>
-            <span class="zh">无界区域问题 Galerkin 谱方法、线性代数方程组快速算法。</span>
-            <span class="en">Galerkin spectral methods for problems on unbounded domains, and fast algorithms for systems of linear equations.</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </nav>
 
-  <!-- ============ 研究成果 ============ -->
-  <section>
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">02</span>
-        <h2 class="section-title"><span class="zh">研究成果简介</span><span class="en">Research Overview</span></h2>
-        <span class="section-en">Research Overview</span>
-      </div>
-      <div style="background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 28px 32px; font-size: 15px; color: var(--text-soft); line-height: 1.9;">
-        <p style="margin-bottom: 16px;">
-          <span class="zh">主要从事<strong style="color: var(--primary);">非线性偏微分方程的数值解法</strong>研究，包括但不局限于：</span>
-          <span class="en">His research focuses on <strong style="color: var(--primary);">numerical methods for nonlinear partial differential equations</strong>, including but not limited to:</span>
-        </p>
-        <ul style="margin-left: 24px; margin-bottom: 16px;">
-          <li>
-            <span class="zh">高精度时间步保结构算法、时间步自适应算法</span>
-            <span class="en">High-order structure-preserving time integrators and adaptive time-stepping algorithms</span>
-          </li>
-          <li>
-            <span class="zh">先验 / 后验误差估计</span>
-            <span class="en">A priori / a posteriori error estimates</span>
-          </li>
-          <li>
-            <span class="zh">线性代数方程组的快速算法</span>
-            <span class="en">Fast algorithms for systems of linear equations</span>
-          </li>
-          <li>
-            <span class="zh">有界或无界区域问题的 Galerkin 谱方法</span>
-            <span class="en">Galerkin spectral methods on bounded or unbounded domains</span>
-          </li>
-          <li>
-            <span class="zh">物理信息神经网络算法（PINN）</span>
-            <span class="en">Physics-informed neural networks (PINN)</span>
-          </li>
-        </ul>
-        <p style="margin-bottom: 16px;">
-          <span class="zh">近年来在 <em style="font-style: italic; color: var(--primary);">J. Sci. Comput.</em>、<em style="font-style: italic; color: var(--primary);">J. Comput. Appl. Math.</em>、<em style="font-style: italic; color: var(--primary);">J. Comput. Math.</em> 等国内外著名 SCI 期刊发表学术论文 <strong style="color: var(--primary);">30 余篇</strong>。</span>
-          <span class="en">He has published <strong style="color: var(--primary);">30+ papers</strong> in leading SCI journals such as <em style="font-style: italic; color: var(--primary);">J. Sci. Comput.</em>, <em style="font-style: italic; color: var(--primary);">J. Comput. Appl. Math.</em>, and <em style="font-style: italic; color: var(--primary);">J. Comput. Math.</em></span>
-        </p>
-        <p>
-          <span class="zh">担任<strong style="color: var(--primary);">国家自然科学基金项目评审专家</strong>、<strong style="color: var(--primary);">教育部硕士研究生学位论文评审专家</strong>、<strong style="color: var(--primary);">中国仿真学会仿真算法专委会委员</strong>、<strong style="color: var(--primary);">美国数学评论（Mathematical Reviews）评论员</strong>。</span>
-          <span class="en">He serves as a <strong style="color: var(--primary);">reviewer for NSFC projects</strong>, a <strong style="color: var(--primary);">master's thesis reviewer for the Ministry of Education</strong>, a <strong style="color: var(--primary);">committee member of the Simulation Algorithms Committee of the China Simulation Society</strong>, and a <strong style="color: var(--primary);">reviewer for Mathematical Reviews (AMS)</strong>.</span>
-        </p>
-      </div>
-    </div>
-  </section>
+    <div class="layout">
+      <aside class="rail" aria-label="栏目导航 / Section navigation">
+        <div class="rail-head">
+          <span class="rail-kicker">Contents</span>
+          <span class="rail-count">07</span>
+        </div>
+        <nav class="rail-nav">
+          <a href="#research" class="is-active"><span class="rail-num">01</span><span class="rail-label"><span class="zh">研究方向</span><span class="en">Research Interests</span></span></a>
+          <a href="#overview"><span class="rail-num">02</span><span class="rail-label"><span class="zh">研究成果简介</span><span class="en">Research Overview</span></span></a>
+          <a href="#projects"><span class="rail-num">03</span><span class="rail-label"><span class="zh">科研项目</span><span class="en">Research Projects</span></span></a>
+          <a href="#awards"><span class="rail-num">04</span><span class="rail-label"><span class="zh">科研、教学奖励与荣誉</span><span class="en">Awards &amp; Honors</span></span></a>
+          <a href="#recruiting"><span class="rail-num">05</span><span class="rail-label"><span class="zh">招收硕士研究生</span><span class="en">Recruiting Master's Students</span></span></a>
+          <a href="#contact"><span class="rail-num">06</span><span class="rail-label"><span class="zh">联系方式</span><span class="en">Contact</span></span></a>
+          <a href="#publications"><span class="rail-num">07</span><span class="rail-label"><span class="zh">发表论文</span><span class="en">Publications</span></span></a>
+        </nav>
+        <div class="rail-foot">
+          <a class="rail-top" href="#top"><span class="zh">返回顶部</span><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+          <p class="rail-university">Jiangxi Normal University<br />School of Mathematics and Statistics</p>
+        </div>
+      </aside>
 
-  <!-- ============ 科研项目 ============ -->
-  <section>
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">03</span>
-        <h2 class="section-title"><span class="zh">科研项目</span><span class="en">Research Projects</span></h2>
-        <span class="section-en">Research Projects</span>
-      </div>
-      <div class="projects-table">
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 50%;"><span class="zh">项目名称</span><span class="en">Project</span></th>
-              <th><span class="zh">来源 / 类别</span><span class="en">Funding Source</span></th>
-              <th><span class="zh">角色</span><span class="en">Role</span></th>
-              <th><span class="zh">金额</span><span class="en">Amount</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <span class="zh">无界区域中非局部 Klein–Gordon–Schrödinger 方程的保结构算法研究</span>
-                <span class="en">Structure-preserving schemes for nonlocal Klein–Gordon–Schrödinger equations on unbounded domains</span>
-              </td>
-              <td><span class="badge badge-nat"><span class="zh">国家自然科学基金 · 青年</span><span class="en">NSFC · Youth Program</span></span></td>
-              <td><span class="badge badge-host"><span class="zh">主持</span><span class="en">PI</span></span></td>
-              <td><strong><span class="zh">30 万元</span><span class="en">RMB 300K</span></strong></td>
-            </tr>
-            <tr>
-              <td>
-                <span class="zh">带时间记忆效应的 Navier–Stokes 方程保结构算法研究</span>
-                <span class="en">Structure-preserving schemes for Navier–Stokes equations with time-memory effects</span>
-              </td>
-              <td><span class="badge badge-nat"><span class="zh">国家自然科学基金 · 地区</span><span class="en">NSFC · Regional Program</span></span></td>
-              <td><span class="badge badge-host"><span class="zh">主持</span><span class="en">PI</span></span></td>
-              <td><strong><span class="zh">26 万元</span><span class="en">RMB 260K</span></strong></td>
-            </tr>
-            <tr>
-              <td>
-                <span class="zh">无界区域中非局部非线性波动方程的保结构算法研究</span>
-                <span class="en">Structure-preserving schemes for nonlocal nonlinear wave equations on unbounded domains</span>
-              </td>
-              <td><span class="zh">江西省自然科学基金 · 青年</span><span class="en">Natural Science Foundation of Jiangxi Province · Youth</span></td>
-              <td><span class="badge badge-host"><span class="zh">主持</span><span class="en">PI</span></span></td>
-              <td><strong><span class="zh">10 万元</span><span class="en">RMB 100K</span></strong></td>
-            </tr>
-            <tr>
-              <td>
-                <span class="zh">江西省教育厅科学技术研究项目</span>
-                <span class="en">Science and Technology Research Project of Jiangxi Provincial Department of Education</span>
-              </td>
-              <td><span class="zh">江西省教育厅 · 青年</span><span class="en">Dept. of Education of Jiangxi Province · Youth</span></td>
-              <td><span class="badge badge-host"><span class="zh">主持</span><span class="en">PI</span></span></td>
-              <td><strong><span class="zh">2 万元</span><span class="en">RMB 20K</span></strong></td>
-            </tr>
-            <tr>
-              <td>
-                <span class="zh">梯度流系统保结构算法的研究</span>
-                <span class="en">Structure-preserving algorithms for gradient-flow systems</span>
-              </td>
-              <td><span class="badge badge-nat"><span class="zh">国家自然科学基金 · 面上</span><span class="en">NSFC · General Program</span></span></td>
-              <td><span class="badge badge-join"><span class="zh">参与</span><span class="en">Co-I</span></span></td>
-              <td><span class="zh">51 万元</span><span class="en">RMB 510K</span></td>
-            </tr>
-            <tr>
-              <td>
-                <span class="zh">幂零李群上与广义薛定谔算子相关的若干问题研究</span>
-                <span class="en">Problems related to generalized Schrödinger operators on nilpotent Lie groups</span>
-              </td>
-              <td><span class="badge badge-nat"><span class="zh">国家自然科学基金 · 地区</span><span class="en">NSFC · Regional Program</span></span></td>
-              <td><span class="badge badge-join"><span class="zh">参与</span><span class="en">Co-I</span></span></td>
-              <td><span class="zh">27 万元</span><span class="en">RMB 270K</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 获奖情况 ============ -->
-  <section>
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">04</span>
-        <h2 class="section-title"><span class="zh">科研、教学奖励与荣誉</span><span class="en">Awards &amp; Honors</span></h2>
-        <span class="section-en">Awards &amp; Honors</span>
-      </div>
-      <div class="awards">
-        <div class="award">
-          <div class="award-icon">★</div>
-          <div class="award-content">
-            <div class="time">2026 / 05</div>
-            <div class="name">
-              <span class="zh">入选 2025 年度学院专业课程"优课"</span>
-              <span class="en">Selected for the School's "Excellent Course" Program (2025)</span>
+      <div class="chapters">
+        <!-- ============ 01 Research ============ -->
+        <section class="chapter" id="research" data-no="01">
+          <header class="chapter-head">
+            <div class="chapter-meta">
+              <span class="chapter-no">01</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span class="chapter-tag" lang="en">Fields of Study</span>
             </div>
-            <div class="org"><span class="zh">江西师范大学</span><span class="en">Jiangxi Normal University</span></div>
+            <h2 class="chapter-title"><span class="zh">研究方向</span><span class="en">Research Interests</span></h2>
+          </header>
+          <div class="research-grid">
+            <article class="research-item">
+              <span class="research-index">01</span>
+              <div class="research-body">
+                <h3 class="research-title"><span class="zh">哈密尔顿系统保结构算法</span><span class="en">Structure-Preserving Algorithms for Hamiltonian Systems</span></h3>
+                <p><span class="zh">高精度时间步保结构算法、时间步自适应算法、先验/后验误差估计。</span><span class="en">High-order structure-preserving time integrators, adaptive time-stepping, and a priori / a posteriori error estimates.</span></p>
+              </div>
+            </article>
+            <article class="research-item">
+              <span class="research-index">02</span>
+              <div class="research-body">
+                <h3 class="research-title"><span class="zh">非局部非线性偏微分方程数值解法</span><span class="en">Numerical Methods for Nonlocal Nonlinear PDEs</span></h3>
+                <p><span class="zh">非局部 Klein–Gordon–Schrödinger 方程、波动方程等非局部模型的数值方法。</span><span class="en">Numerical methods for nonlocal models such as nonlocal Klein–Gordon–Schrödinger equations and wave equations.</span></p>
+              </div>
+            </article>
+            <article class="research-item">
+              <span class="research-index">03</span>
+              <div class="research-body">
+                <h3 class="research-title"><span class="zh">相场方程数值解法</span><span class="en">Numerical Methods for Phase-Field Equations</span></h3>
+                <p><span class="zh">相场模型的保结构离散、能量稳定性分析与高效求解。</span><span class="en">Structure-preserving discretizations, energy-stability analysis, and efficient solvers for phase-field models.</span></p>
+              </div>
+            </article>
+            <article class="research-item">
+              <span class="research-index">04</span>
+              <div class="research-body">
+                <h3 class="research-title"><span class="zh">流体方程数值解法</span><span class="en">Numerical Methods for Fluid Equations</span></h3>
+                <p><span class="zh">带时间记忆效应的 Navier–Stokes 方程等流体模型的高精度算法。</span><span class="en">High-accuracy algorithms for fluid models such as Navier–Stokes equations with time-memory effects.</span></p>
+              </div>
+            </article>
+            <article class="research-item">
+              <span class="research-index">05</span>
+              <div class="research-body">
+                <h3 class="research-title"><span class="zh">机器学习</span><span class="en">Machine Learning</span></h3>
+                <p><span class="zh">物理信息神经网络（PINN）等机器学习方法在 PDE 求解中的应用。</span><span class="en">Applications of machine-learning methods, including physics-informed neural networks (PINN), to PDEs.</span></p>
+              </div>
+            </article>
+            <article class="research-item">
+              <span class="research-index">06</span>
+              <div class="research-body">
+                <h3 class="research-title"><span class="zh">有界/无界区域谱方法</span><span class="en">Spectral Methods on Bounded/Unbounded Domains</span></h3>
+                <p><span class="zh">无界区域问题 Galerkin 谱方法、线性代数方程组快速算法。</span><span class="en">Galerkin spectral methods for problems on unbounded domains, and fast algorithms for systems of linear equations.</span></p>
+              </div>
+            </article>
           </div>
-        </div>
-        <div class="award">
-          <div class="award-icon">★</div>
-          <div class="award-content">
-            <div class="time">2021 / 11</div>
-            <div class="name">
-              <span class="zh">湖南省优秀硕士学位论文</span>
-              <span class="en">Outstanding Master's Thesis of Hunan Province</span>
+        </section>
+
+        <!-- ============ 02 Overview ============ -->
+        <section class="chapter" id="overview" data-no="02">
+          <header class="chapter-head">
+            <div class="chapter-meta">
+              <span class="chapter-no">02</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span class="chapter-tag" lang="en">Profile &amp; Position</span>
             </div>
-            <div class="org"><span class="zh">湖南省教育厅</span><span class="en">Department of Education of Hunan Province</span></div>
-          </div>
-        </div>
-        <div class="award">
-          <div class="award-icon">★</div>
-          <div class="award-content">
-            <div class="time">2018 / 11</div>
-            <div class="name">
-              <span class="zh">硕士研究生国家奖学金</span>
-              <span class="en">National Scholarship for Master's Students</span>
+            <h2 class="chapter-title"><span class="zh">研究成果简介</span><span class="en">Research Overview</span></h2>
+          </header>
+          <div class="overview-layout">
+            <div class="overview-main">
+              <p class="overview-lead">
+                <span class="zh">主要从事<strong>非线性偏微分方程的数值解法</strong>研究，包括但不局限于：</span>
+                <span class="en">His research focuses on <strong>numerical methods for nonlinear partial differential equations</strong>, including but not limited to:</span>
+              </p>
+              <ul class="focus-list">
+                <li><span class="focus-num">01</span><span><span class="zh">高精度时间步保结构算法、时间步自适应算法</span><span class="en">High-order structure-preserving time integrators and adaptive time-stepping algorithms</span></span></li>
+                <li><span class="focus-num">02</span><span><span class="zh">先验 / 后验误差估计</span><span class="en">A priori / a posteriori error estimates</span></span></li>
+                <li><span class="focus-num">03</span><span><span class="zh">线性代数方程组的快速算法</span><span class="en">Fast algorithms for systems of linear equations</span></span></li>
+                <li><span class="focus-num">04</span><span><span class="zh">有界或无界区域问题的 Galerkin 谱方法</span><span class="en">Galerkin spectral methods on bounded or unbounded domains</span></span></li>
+                <li><span class="focus-num">05</span><span><span class="zh">物理信息神经网络算法（PINN）</span><span class="en">Physics-informed neural networks (PINN)</span></span></li>
+              </ul>
             </div>
-            <div class="org"><span class="zh">中华人民共和国教育部</span><span class="en">Ministry of Education of the PRC</span></div>
+            <div class="overview-notes">
+              <div class="overview-note">
+                <span class="note-label" lang="en">Publications</span>
+                <p>
+                  <span class="zh">近年来在 <em>J. Sci. Comput.</em>、<em>J. Comput. Appl. Math.</em>、<em>J. Comput. Math.</em> 等国内外著名 SCI 期刊发表学术论文 <strong>30 余篇</strong>。</span>
+                  <span class="en">He has published <strong>30+ papers</strong> in leading SCI journals such as <em>J. Sci. Comput.</em>, <em>J. Comput. Appl. Math.</em>, and <em>J. Comput. Math.</em></span>
+                </p>
+              </div>
+              <div class="overview-note">
+                <span class="note-label" lang="en">Service</span>
+                <p>
+                  <span class="zh">担任<strong>国家自然科学基金项目评审专家</strong>、<strong>教育部硕士研究生学位论文评审专家</strong>、<strong>中国仿真学会仿真算法专委会委员</strong>、<strong>美国数学评论（Mathematical Reviews）评论员</strong>。</span>
+                  <span class="en">He serves as a <strong>reviewer for NSFC projects</strong>, a <strong>master's thesis reviewer for the Ministry of Education</strong>, a <strong>committee member of the Simulation Algorithms Committee of the China Simulation Society</strong>, and a <strong>reviewer for Mathematical Reviews (AMS)</strong>.</span>
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </section>
 
-  <!-- ============ 招生 ============ -->
-  <section>
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">05</span>
-        <h2 class="section-title"><span class="zh">招收硕士研究生</span><span class="en">Recruiting Master's Students</span></h2>
-        <span class="section-en">Recruiting Master's Students</span>
-      </div>
-      <div class="recruit">
-        <h2>
-          <span class="zh">欢迎有理想、有抱负的青年才俊加入</span>
-          <span class="en">Welcome motivated young talents to join us</span>
-        </h2>
-        <div class="recruit-stats">
-          <div class="recruit-stat">
-            <div class="num">4</div>
-            <div class="label"><span class="zh">每年计划招生人数</span><span class="en">Students per year</span></div>
-          </div>
-          <div class="recruit-stat">
-            <div class="num">5</div>
-            <div class="label"><span class="zh">主要研究方向</span><span class="en">Research directions</span></div>
-          </div>
-          <div class="recruit-stat">
-            <div class="num">30⁺</div>
-            <div class="label"><span class="zh">已发表 SCI 论文</span><span class="en">SCI publications</span></div>
-          </div>
-        </div>
-        <p>
-          <span class="zh">每年计划招收硕士研究生 <strong style="color: var(--accent-soft);">4 人次</strong>，研究方向根据个人兴趣选择。要求具备较为扎实的<strong style="color: var(--accent-soft);">高等代数、数学分析、泛函分析</strong>等数学基础。课题组氛围融洽、注重培养独立科研能力，已指导硕士研究生在 J. Sci. Comput.、J. Comput. Appl. Math. 等计算数学权威期刊发表学术论文，并有多人获研究生国家奖学金、前往其他高校攻读博士研究生。</span>
-          <span class="en">He plans to recruit <strong style="color: var(--accent-soft);">4 master's students</strong> each year, with research directions chosen according to individual interests. Applicants are expected to have a solid foundation in <strong style="color: var(--accent-soft);">Advanced Algebra, Mathematical Analysis, and Functional Analysis</strong>. The group offers a supportive environment that fosters independent research: his students have published papers in leading journals of computational mathematics such as J. Sci. Comput. and J. Comput. Appl. Math., several have won the National Scholarship, and some have gone on to pursue PhD studies at other universities.</span>
-        </p>
-      </div>
-    </div>
-  </section>
+        <!-- ============ 03 Projects ============ -->
+        <section class="chapter" id="projects" data-no="03">
+          <header class="chapter-head">
+            <div class="chapter-meta">
+              <span class="chapter-no">03</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span class="chapter-tag" lang="en">Grants &amp; Projects</span>
+            </div>
+            <h2 class="chapter-title"><span class="zh">科研项目</span><span class="en">Research Projects</span></h2>
+          </header>
+          <table class="project-table">
+            <caption class="sr-only"><span class="zh">科研项目</span><span class="en">Research Projects</span></caption>
+            <thead>
+              <tr>
+                <th class="col-name"><span class="zh">项目名称</span><span class="en">Project</span></th>
+                <th class="col-source"><span class="zh">来源 / 类别</span><span class="en">Funding Source</span></th>
+                <th class="col-role"><span class="zh">角色</span><span class="en">Role</span></th>
+                <th class="col-amount"><span class="zh">金额</span><span class="en">Amount</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name">
+                  <span class="mobile-label"><span class="zh">项目名称</span><span class="en">Project</span></span>
+                  <div class="project-title">
+                    <span class="zh">无界区域中非局部 Klein–Gordon–Schrödinger 方程的保结构算法研究</span>
+                    <span class="en">Structure-preserving schemes for nonlocal Klein–Gordon–Schrödinger equations on unbounded domains</span>
+                  </div>
+                </td>
+                <td class="col-source">
+                  <span class="mobile-label"><span class="zh">来源 / 类别</span><span class="en">Funding</span></span>
+                  <span class="pill pill-national"><span class="zh">国家自然科学基金 · 青年</span><span class="en">NSFC · Youth Program</span></span>
+                </td>
+                <td class="col-role">
+                  <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
+                  <span class="pill pill-role"><span class="zh">主持</span><span class="en">PI</span></span>
+                </td>
+                <td class="col-amount">
+                  <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
+                  <strong class="project-amount"><span class="zh">30 万元</span><span class="en">RMB 300K</span></strong>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-name">
+                  <span class="mobile-label"><span class="zh">项目名称</span><span class="en">Project</span></span>
+                  <div class="project-title">
+                    <span class="zh">带时间记忆效应的 Navier–Stokes 方程保结构算法研究</span>
+                    <span class="en">Structure-preserving schemes for Navier–Stokes equations with time-memory effects</span>
+                  </div>
+                </td>
+                <td class="col-source">
+                  <span class="mobile-label"><span class="zh">来源 / 类别</span><span class="en">Funding</span></span>
+                  <span class="pill pill-national"><span class="zh">国家自然科学基金 · 地区</span><span class="en">NSFC · Regional Program</span></span>
+                </td>
+                <td class="col-role">
+                  <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
+                  <span class="pill pill-role"><span class="zh">主持</span><span class="en">PI</span></span>
+                </td>
+                <td class="col-amount">
+                  <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
+                  <strong class="project-amount"><span class="zh">26 万元</span><span class="en">RMB 260K</span></strong>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-name">
+                  <span class="mobile-label"><span class="zh">项目名称</span><span class="en">Project</span></span>
+                  <div class="project-title">
+                    <span class="zh">无界区域中非局部非线性波动方程的保结构算法研究</span>
+                    <span class="en">Structure-preserving schemes for nonlocal nonlinear wave equations on unbounded domains</span>
+                  </div>
+                </td>
+                <td class="col-source">
+                  <span class="mobile-label"><span class="zh">来源 / 类别</span><span class="en">Funding</span></span>
+                  <span class="fund-text"><span class="zh">江西省自然科学基金 · 青年</span><span class="en">Natural Science Foundation of Jiangxi Province · Youth</span></span>
+                </td>
+                <td class="col-role">
+                  <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
+                  <span class="pill pill-role"><span class="zh">主持</span><span class="en">PI</span></span>
+                </td>
+                <td class="col-amount">
+                  <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
+                  <strong class="project-amount"><span class="zh">10 万元</span><span class="en">RMB 100K</span></strong>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-name">
+                  <span class="mobile-label"><span class="zh">项目名称</span><span class="en">Project</span></span>
+                  <div class="project-title">
+                    <span class="zh">江西省教育厅科学技术研究项目</span>
+                    <span class="en">Science and Technology Research Project of Jiangxi Provincial Department of Education</span>
+                  </div>
+                </td>
+                <td class="col-source">
+                  <span class="mobile-label"><span class="zh">来源 / 类别</span><span class="en">Funding</span></span>
+                  <span class="fund-text"><span class="zh">江西省教育厅 · 青年</span><span class="en">Dept. of Education of Jiangxi Province · Youth</span></span>
+                </td>
+                <td class="col-role">
+                  <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
+                  <span class="pill pill-role"><span class="zh">主持</span><span class="en">PI</span></span>
+                </td>
+                <td class="col-amount">
+                  <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
+                  <strong class="project-amount"><span class="zh">2 万元</span><span class="en">RMB 20K</span></strong>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-name">
+                  <span class="mobile-label"><span class="zh">项目名称</span><span class="en">Project</span></span>
+                  <div class="project-title">
+                    <span class="zh">梯度流系统保结构算法的研究</span>
+                    <span class="en">Structure-preserving algorithms for gradient-flow systems</span>
+                  </div>
+                </td>
+                <td class="col-source">
+                  <span class="mobile-label"><span class="zh">来源 / 类别</span><span class="en">Funding</span></span>
+                  <span class="pill pill-national"><span class="zh">国家自然科学基金 · 面上</span><span class="en">NSFC · General Program</span></span>
+                </td>
+                <td class="col-role">
+                  <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
+                  <span class="pill pill-join"><span class="zh">参与</span><span class="en">Co-I</span></span>
+                </td>
+                <td class="col-amount">
+                  <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
+                  <strong class="project-amount"><span class="zh">51 万元</span><span class="en">RMB 510K</span></strong>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-name">
+                  <span class="mobile-label"><span class="zh">项目名称</span><span class="en">Project</span></span>
+                  <div class="project-title">
+                    <span class="zh">幂零李群上与广义薛定谔算子相关的若干问题研究</span>
+                    <span class="en">Problems related to generalized Schrödinger operators on nilpotent Lie groups</span>
+                  </div>
+                </td>
+                <td class="col-source">
+                  <span class="mobile-label"><span class="zh">来源 / 类别</span><span class="en">Funding</span></span>
+                  <span class="pill pill-national"><span class="zh">国家自然科学基金 · 地区</span><span class="en">NSFC · Regional Program</span></span>
+                </td>
+                <td class="col-role">
+                  <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
+                  <span class="pill pill-join"><span class="zh">参与</span><span class="en">Co-I</span></span>
+                </td>
+                <td class="col-amount">
+                  <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
+                  <strong class="project-amount"><span class="zh">27 万元</span><span class="en">RMB 270K</span></strong>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
 
-  <!-- ============ 联系方式 ============ -->
-  <section>
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">06</span>
-        <h2 class="section-title"><span class="zh">联系方式</span><span class="en">Contact</span></h2>
-        <span class="section-en">Contact</span>
-      </div>
-      <div class="contact-card">
-        <div class="contact-item">
-          <div class="label"><span class="zh">姓名</span><span class="en">Name</span></div>
-          <div class="value"><span class="zh">胡冬冬</span><span class="en">Dongdong Hu</span></div>
-        </div>
-        <div class="contact-item">
-          <div class="label">Email</div>
-          <div class="value">
-            <a href="mailto:hudongdong@jxnu.edu.cn">hudongdong@jxnu.edu.cn</a>
+        <!-- ============ 04 Awards ============ -->
+        <section class="chapter" id="awards" data-no="04">
+          <header class="chapter-head">
+            <div class="chapter-meta">
+              <span class="chapter-no">04</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span class="chapter-tag" lang="en">Recognition</span>
+            </div>
+            <h2 class="chapter-title"><span class="zh">科研、教学奖励与荣誉</span><span class="en">Awards &amp; Honors</span></h2>
+          </header>
+          <div class="awards-list">
+            <article class="award-row">
+              <div class="award-date"><span>2026</span><span class="award-sep">/ 05</span></div>
+              <div class="award-body">
+                <h3 class="award-title"><span class="zh">入选 2025 年度学院专业课程"优课"</span><span class="en">Selected for the School's "Excellent Course" Program (2025)</span></h3>
+                <p class="award-org"><span class="zh">江西师范大学</span><span class="en">Jiangxi Normal University</span></p>
+              </div>
+            </article>
+            <article class="award-row">
+              <div class="award-date"><span>2021</span><span class="award-sep">/ 11</span></div>
+              <div class="award-body">
+                <h3 class="award-title"><span class="zh">湖南省优秀硕士学位论文</span><span class="en">Outstanding Master's Thesis of Hunan Province</span></h3>
+                <p class="award-org"><span class="zh">湖南省教育厅</span><span class="en">Department of Education of Hunan Province</span></p>
+              </div>
+            </article>
+            <article class="award-row">
+              <div class="award-date"><span>2018</span><span class="award-sep">/ 11</span></div>
+              <div class="award-body">
+                <h3 class="award-title"><span class="zh">硕士研究生国家奖学金</span><span class="en">National Scholarship for Master's Students</span></h3>
+                <p class="award-org"><span class="zh">中华人民共和国教育部</span><span class="en">Ministry of Education of the PRC</span></p>
+              </div>
+            </article>
           </div>
-        </div>
-        <div class="contact-item">
-          <div class="label"><span class="zh">单位</span><span class="en">Affiliation</span></div>
-          <div class="value">
-            <span class="zh">江西师范大学 · 数学与统计学院</span>
-            <span class="en">Jiangxi Normal University · School of Mathematics and Statistics</span>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="label"><span class="zh">职称</span><span class="en">Title</span></div>
-          <div class="value">
-            <span class="zh">副教授 · 硕士研究生导师</span>
-            <span class="en">Associate Professor · Master's Supervisor</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </section>
 
-  <!-- ============ 发表论文 ============ -->
-  <section id="publications">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">07</span>
-        <h2 class="section-title"><span class="zh">发表论文</span><span class="en">Publications</span></h2>
-        <span class="section-en">Publications</span>
-      </div>
-      <div class="pub-block">
+        <!-- ============ 05 Recruiting ============ -->
+        <section class="chapter" id="recruiting" data-no="05">
+          <header class="chapter-head">
+            <div class="chapter-meta">
+              <span class="chapter-no">05</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span class="chapter-tag" lang="en">Open Positions</span>
+            </div>
+            <h2 class="chapter-title"><span class="zh">招收硕士研究生</span><span class="en">Recruiting Master's Students</span></h2>
+          </header>
+          <div class="recruit-panel">
+            <div class="recruit-copy">
+              <span class="panel-kicker" lang="en">M.Sc. Programme · Research Group</span>
+              <h3 class="recruit-title"><span class="zh">欢迎有理想、有抱负的青年才俊加入</span><span class="en">Welcome motivated young talents to join us</span></h3>
+              <p>
+                <span class="zh">每年计划招收硕士研究生 <strong>4 人次</strong>，研究方向根据个人兴趣选择。要求具备较为扎实的<strong>高等代数、数学分析、泛函分析</strong>等数学基础。课题组氛围融洽、注重培养独立科研能力，已指导硕士研究生在 J. Sci. Comput.、J. Comput. Appl. Math. 等计算数学权威期刊发表学术论文，并有多人获研究生国家奖学金、前往其他高校攻读博士研究生。</span>
+                <span class="en">He plans to recruit <strong>4 master's students</strong> each year, with research directions chosen according to individual interests. Applicants are expected to have a solid foundation in <strong>Advanced Algebra, Mathematical Analysis, and Functional Analysis</strong>. The group offers a supportive environment that fosters independent research: his students have published papers in leading journals of computational mathematics such as J. Sci. Comput. and J. Comput. Appl. Math., several have won the National Scholarship, and some have gone on to pursue PhD studies at other universities.</span>
+              </p>
+              <a class="recruit-link" href="#contact"><span class="zh">联系导师</span><span class="en">Get in touch</span> <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="recruit-stats">
+              <div class="recruit-stat">
+                <span class="stat-number">4</span>
+                <span class="stat-label"><span class="zh">每年计划招生人数</span><span class="en">Students per year</span></span>
+              </div>
+              <div class="recruit-stat">
+                <span class="stat-number">5</span>
+                <span class="stat-label"><span class="zh">主要研究方向</span><span class="en">Research directions</span></span>
+              </div>
+              <div class="recruit-stat">
+                <span class="stat-number">30<sup>+</sup></span>
+                <span class="stat-label"><span class="zh">已发表 SCI 论文</span><span class="en">SCI publications</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 06 Contact ============ -->
+        <section class="chapter" id="contact" data-no="06">
+          <header class="chapter-head">
+            <div class="chapter-meta">
+              <span class="chapter-no">06</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span class="chapter-tag" lang="en">Get in Touch</span>
+            </div>
+            <h2 class="chapter-title"><span class="zh">联系方式</span><span class="en">Contact</span></h2>
+          </header>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <span class="contact-label"><span class="zh">姓名</span><span class="en">Name</span></span>
+              <span class="contact-value"><span class="zh">胡冬冬</span><span class="en">Dongdong Hu</span></span>
+            </div>
+            <div class="contact-item is-email">
+              <span class="contact-label">Email</span>
+              <span class="contact-value"><a href="mailto:hudongdong@jxnu.edu.cn">hudongdong@jxnu.edu.cn</a></span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label"><span class="zh">单位</span><span class="en">Affiliation</span></span>
+              <span class="contact-value"><span class="zh">江西师范大学 · 数学与统计学院</span><span class="en">Jiangxi Normal University · School of Mathematics and Statistics</span></span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label"><span class="zh">职称</span><span class="en">Title</span></span>
+              <span class="contact-value"><span class="zh">副教授 · 硕士研究生导师</span><span class="en">Associate Professor · Master's Supervisor</span></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 07 Publications ============ -->
+        <section class="chapter" id="publications" data-no="07">
+          <header class="chapter-head">
+            <div class="chapter-meta">
+              <span class="chapter-no">07</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span class="chapter-tag" lang="en">Selected Work</span>
+            </div>
+            <h2 class="chapter-title"><span class="zh">发表论文</span><span class="en">Publications</span></h2>
+          </header>
+          <div class="pub-block">
         <div class="pub-head">
-          <span class="pub-meta"><span class="zh">2019–2026 年 · 共 32 篇</span><span class="en">2019–2026 · 32 papers</span></span>
+          <span class="pub-meta"><span class="zh">2019–2026 年 · 共 34 篇</span><span class="en">2019–2026 · 34 papers</span></span>
         </div>
         <div class="pub-year">
           <div class="pub-year-head">
             <span class="year">2026</span>
-            <span class="pub-year-count"><span class="zh">9 篇</span><span class="en">9 papers</span></span>
+            <span class="pub-year-count"><span class="zh">11 篇</span><span class="en">11 papers</span></span>
             <span class="pub-line"></span>
           </div>
           <ul class="pub-list">
@@ -974,6 +1342,14 @@
               <span class="pub-num">[9]</span>
               <span class="pub-cite">Zhang, Wei; <strong>Hu, Dongdong</strong>; Cai, Wenjun; Wang, Yushun. Unconditional convergence of a linearly implicit energy-conserving scheme for the 2D NLSW equation. J. Comput. Appl. Math., 475 (2026), 117021.</span>
             </li>
+            <li>
+              <span class="pub-num">[10]</span>
+              <span class="pub-cite">Jiang, Huiling; <strong>Hu, Dongdong</strong>. Adaptive time-stepping scheme for the nonlinear Schrödinger equation with wave operator in a 2D unbounded domain: Convergence and conservation. Math. Comput. Simul., 248 (2026), 497–513.</span>
+            </li>
+            <li>
+              <span class="pub-num">[11]</span>
+              <span class="pub-cite">Jiang, Huiling; <strong>Hu, Dongdong</strong>; Liu, Hongliang. Unconditional convergence of an energy-dissipative and adaptive time-stepping scheme for the 2D Swift-Hohenberg equation. J. Comput. Math., Accepted, 2026.</span>
+            </li>
           </ul>
         </div>
         <div class="pub-year">
@@ -984,11 +1360,11 @@
           </div>
           <ul class="pub-list">
             <li>
-              <span class="pub-num">[10]</span>
+              <span class="pub-num">[12]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>; Huang, Haorong; Jiang, Huiling; Chen, Minghua. High-order asymptotically compatible energy-dissipation scheme for the time-fractional Swift-Hohenberg equation. J. Sci. Comput., 104 (2025), 55.</span>
             </li>
             <li>
-              <span class="pub-num">[11]</span>
+              <span class="pub-num">[13]</span>
               <span class="pub-cite">Fu, Yayun; Qian, Xu; Song, Songhe; <strong>Hu, Dongdong</strong>. Linearly implicit and large time-stepping conservative exponential relaxation schemes for the nonlocal cubic Gross-Pitaevskii equation. Adv. Comput. Math., 51 (2025), 25.</span>
             </li>
           </ul>
@@ -1001,27 +1377,27 @@
           </div>
           <ul class="pub-list">
             <li>
-              <span class="pub-num">[12]</span>
+              <span class="pub-num">[14]</span>
               <span class="pub-cite">Jiang, Huiling; <strong>Hu, Dongdong</strong>; Huang, Haorong; Liu, Hongliang. Linearly implicit schemes preserve the maximum bound principle and energy dissipation for the time-fractional Allen-Cahn equation. J. Sci. Comput., 101 (2024), 25.</span>
             </li>
             <li>
-              <span class="pub-num">[13]</span>
+              <span class="pub-num">[15]</span>
               <span class="pub-cite">Yin, Fengli; <strong>Hu, Dongdong</strong>; Fu, Yayun. An efficient fourth-order structure-preserving scheme for the nonlocal Klein-Gordon-Schrödinger system. Comput. Math. Appl., 167 (2024), 123–133.</span>
             </li>
             <li>
-              <span class="pub-num">[14]</span>
+              <span class="pub-num">[16]</span>
               <span class="pub-cite">Fu, Yayun; <strong>Hu, Dongdong</strong>; Cai, Wenjun; Wang, Yushun. A linearly-implicit structure-preserving exponential time differencing scheme for Hamiltonian PDEs. J. Comput. Math., 42 (2024), 1063–1079.</span>
             </li>
             <li>
-              <span class="pub-num">[15]</span>
-              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Kong, Linghua; Cai, Wenjun; Wang, Yushun. Fully decoupled, linear, and energy-preserving GSAV difference schemes for the nonlocal coupled sine-Gordon equations in multiple dimensions. Numer. Algorithms, 95 (2024), no. 4, 1953–1980.</span>
+              <span class="pub-num">[17]</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>; Kong, Linghua; Cai, Wenjun; Wang, Yushun. Fully decoupled, linear, and energy-preserving GSAV difference schemes for the nonlocal coupled sine-Gordon equations in multiple dimensions. Numer. Algorithms, 95 (2024), 1953–1980.</span>
             </li>
             <li>
-              <span class="pub-num">[16]</span>
+              <span class="pub-num">[18]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>. Fully decoupled and high-order linearly implicit energy-preserving RK-GSAV methods for the coupled nonlinear wave equation. J. Comput. Appl. Math., 445 (2024), Paper No. 115836, 17 pp.</span>
             </li>
             <li>
-              <span class="pub-num">[17]</span>
+              <span class="pub-num">[19]</span>
               <span class="pub-cite">Jiang, Huiling; <strong>Hu, Dongdong</strong>. Energy dissipation-preserving GSAV-Fourier-Galerkin spectral schemes for space-fractional nonlinear wave equations in multiple dimensions. Commun. Nonlinear Sci. Numer. Simul., 128 (2024), 107587.</span>
             </li>
           </ul>
@@ -1034,11 +1410,11 @@
           </div>
           <ul class="pub-list">
             <li>
-              <span class="pub-num">[18]</span>
+              <span class="pub-num">[20]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>; Jiang, Huiling; Xu, Zhuangzhi; Wang, Yushun. On convergence of a novel linear conservative scheme for the two-dimensional fractional nonlinear Schrödinger equation with wave operator. Comput. Math. Appl., 150 (2023), 254–266.</span>
             </li>
             <li>
-              <span class="pub-num">[19]</span>
+              <span class="pub-num">[21]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>; Fu, Yayun; Cai, Wenjun; Wang, Yushun. Unconditional convergence of conservative spectral Galerkin methods for the coupled fractional nonlinear Klein-Gordon-Schrödinger equations. J. Sci. Comput., 94 (2023), 70.</span>
             </li>
           </ul>
@@ -1051,23 +1427,23 @@
           </div>
           <ul class="pub-list">
             <li>
-              <span class="pub-num">[20]</span>
+              <span class="pub-num">[22]</span>
               <span class="pub-cite">Fu, Yayun; <strong>Hu, Dongdong</strong>; Zhang, Gengen. Arbitrary high-order exponential integrators conservative schemes for the nonlinear Gross-Pitaevskii equation. Comput. Math. Appl., 121 (2022), 102–114.</span>
             </li>
             <li>
-              <span class="pub-num">[21]</span>
+              <span class="pub-num">[23]</span>
               <span class="pub-cite">Fu, Yayun; Zhao, Yanmin; <strong>Hu, Dongdong</strong>. The Hamiltonian structure and fast energy-preserving algorithms for the fractional Klein-Gordon equation. Comput. Math. Appl., 113 (2022), 86–102.</span>
             </li>
             <li>
-              <span class="pub-num">[22]</span>
+              <span class="pub-num">[24]</span>
               <span class="pub-cite">Xu, Zhuangzhi; Cai, Wenjun; <strong>Hu, Dongdong</strong>; Wang, Yushun. Exponential integrator preserving mass boundedness and energy conservation for nonlinear Schrödinger equation. Appl. Numer. Math., 173 (2022), 308–328.</span>
             </li>
             <li>
-              <span class="pub-num">[23]</span>
+              <span class="pub-num">[25]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cai, Wenjun; Gu, Xian-Ming; Wang, Yushun. Efficient energy preserving Galerkin-Legendre spectral methods for fractional nonlinear Schrödinger equation with wave operator. Appl. Numer. Math., 172 (2022), 608–628.</span>
             </li>
             <li>
-              <span class="pub-num">[24]</span>
+              <span class="pub-num">[26]</span>
               <span class="pub-cite">Fu, Yayun; <strong>Hu, Dongdong</strong>; Xu, Zhuangzhi. High-order explicit conservative exponential integrator schemes for fractional Hamiltonian PDEs. Appl. Numer. Math., 172 (2022), 315–331.</span>
             </li>
           </ul>
@@ -1080,23 +1456,23 @@
           </div>
           <ul class="pub-list">
             <li>
-              <span class="pub-num">[25]</span>
+              <span class="pub-num">[27]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cai, Wenjun; Wang, Yushun. Two linearly implicit energy preserving exponential scalar auxiliary variable approaches for multi-dimensional fractional nonlinear Schrödinger equations. Appl. Math. Lett., 122 (2021), 107544.</span>
             </li>
             <li>
-              <span class="pub-num">[26]</span>
+              <span class="pub-num">[28]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>; Gong, Yuezheng; Wang, Yushun. On convergence of a structure preserving difference scheme for two-dimensional space-fractional nonlinear Schrödinger equation and its fast implementation. Comput. Math. Appl., 98 (2021), 10–23.</span>
             </li>
             <li>
-              <span class="pub-num">[27]</span>
+              <span class="pub-num">[29]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cai, Wenjun; Xu, Zhuangzhi; Bo, Yonghui; Wang, Yushun. Dissipation-preserving Fourier pseudo-spectral method for the space fractional nonlinear sine-Gordon equation with damping. Math. Comput. Simul., 188 (2021), 35–59.</span>
             </li>
             <li>
-              <span class="pub-num">[28]</span>
+              <span class="pub-num">[30]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cai, Wenjun; Fu, Yayun; Wang, Yushun. Fast dissipation-preserving difference scheme for nonlinear generalized wave equations with the integral fractional Laplacian. Commun. Nonlinear Sci. Numer. Simul., 99 (2021), 105786.</span>
             </li>
             <li>
-              <span class="pub-num">[29]</span>
+              <span class="pub-num">[31]</span>
               <span class="pub-cite">Fu, Yayun; <strong>Hu, Dongdong</strong>; Wang, Yushun. High-order structure-preserving algorithms for the multi-dimensional fractional nonlinear Schrödinger equation based on the SAV approach. Math. Comput. Simul., 185 (2021), 238–255.</span>
             </li>
           </ul>
@@ -1109,11 +1485,11 @@
           </div>
           <ul class="pub-list">
             <li>
-              <span class="pub-num">[30]</span>
+              <span class="pub-num">[32]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cao, Xuenian. A fourth-order compact ADI scheme for two-dimensional Riesz space fractional nonlinear reaction-diffusion equation. Int. J. Comput. Math., 97 (2020), 1928–1948.</span>
             </li>
             <li>
-              <span class="pub-num">[31]</span>
+              <span class="pub-num">[33]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cai, Wenjun; Song, Yongzhong; Wang, Yushun. A fourth-order dissipation-preserving algorithm with fast implementation for space fractional nonlinear damped wave equations. Commun. Nonlinear Sci. Numer. Simul., 91 (2020), 105432.</span>
             </li>
           </ul>
@@ -1126,19 +1502,37 @@
           </div>
           <ul class="pub-list">
             <li>
-              <span class="pub-num">[32]</span>
+              <span class="pub-num">[34]</span>
               <span class="pub-cite"><strong>Hu, Dongdong</strong>; Cao, Xuenian; Jiang, Huiling. The implicit midpoint method for two-side space fractional diffusion equation with a nonlinear source term. Math. Numer. Sin., 41 (2019), 295–307.</span>
             </li>
           </ul>
         </div>
       </div>
+    
+        </section>
+      </div>
     </div>
-  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-identity">
+        <span class="footer-mark" aria-hidden="true">HD</span>
+        <span class="footer-name"><span class="zh">胡冬冬</span><span class="en">Dongdong Hu</span></span>
+      </div>
+      <p class="footer-note">Jiangxi Normal University · School of Mathematics and Statistics</p>
+      <a class="footer-top" href="#top"><span class="zh">返回顶部</span><span class="en">Top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
 
   <script>
+    
     (function () {
+      'use strict';
+
       var body = document.body;
-      var btn = document.getElementById('langSwitch');
+      var switchButton = document.getElementById('langSwitch');
+      var hero = document.querySelector('.hero');
       var titles = {
         zh: '胡冬冬 | 硕士研究生导师 — 江西师范大学',
         en: "Dongdong Hu | Master's Supervisor — Jiangxi Normal University"
@@ -1149,22 +1543,841 @@
         body.classList.add('lang-' + lang);
         document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
         document.title = titles[lang];
+        if (switchButton) {
+          switchButton.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换为中文');
+        }
         if (save) {
-          try { localStorage.setItem('preferred-lang', lang); } catch (e) {}
+          try { localStorage.setItem('preferred-lang', lang); } catch (error) {}
         }
       }
 
-      // 读取用户偏好（默认中文）
       var saved = null;
-      try { saved = localStorage.getItem('preferred-lang'); } catch (e) {}
+      try { saved = localStorage.getItem('preferred-lang'); } catch (error) {}
       setLang(saved === 'en' ? 'en' : 'zh', false);
 
-      btn.addEventListener('click', function () {
-        var next = body.classList.contains('lang-zh') ? 'en' : 'zh';
-        setLang(next, true);
-      });
-    })();
-  </script>
+      if (switchButton) {
+        switchButton.addEventListener('click', function () {
+          var next = body.classList.contains('lang-zh') ? 'en' : 'zh';
+          setLang(next, true);
+        });
+      }
 
+      /* ---------- Scroll state: active chapter + switch tone ---------- */
+      var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.rail-nav a, .mobile-index a'));
+      var activeId = '';
+      var scrollTicking = false;
+
+      function setActive(id) {
+        if (!id || id === activeId) return;
+        activeId = id;
+        navLinks.forEach(function (link) {
+          var isCurrent = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('is-active', isCurrent);
+          if (isCurrent) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        if (window.matchMedia('(max-width: 920px)').matches) {
+          var track = document.querySelector('.mobile-index-track');
+          var currentLink = track ? track.querySelector('a.is-active') : null;
+          if (track && currentLink) {
+            var trackRect = track.getBoundingClientRect();
+            var linkRect = currentLink.getBoundingClientRect();
+            var target = track.scrollLeft + linkRect.left - trackRect.left - (trackRect.width - linkRect.width) / 2;
+            target = Math.max(0, Math.min(target, track.scrollWidth - track.clientWidth));
+            track.scrollTo({
+              left: target,
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+            });
+          }
+        }
+      }
+
+      function updateScrollUI() {
+        if (chapters.length) {
+          var probe = window.innerHeight * 0.30;
+          var current = chapters[0].id;
+          for (var i = 0; i < chapters.length; i++) {
+            if (chapters[i].getBoundingClientRect().top <= probe) current = chapters[i].id;
+          }
+          if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 3) {
+            current = chapters[chapters.length - 1].id;
+          }
+          setActive(current);
+        }
+        if (switchButton && hero) {
+          switchButton.classList.toggle('is-light', hero.getBoundingClientRect().bottom <= 80);
+        }
+      }
+
+      function onScroll() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(function () {
+          scrollTicking = false;
+          updateScrollUI();
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateScrollUI();
+    })();
+
+    /* ============================================================
+       Real-time 2D incompressible Navier–Stokes background
+       velocity advection → vorticity confinement → pressure projection
+       → dye transport.  Rendered entirely in the browser with WebGL2.
+       ============================================================ */
+    (function initFlow() {
+      'use strict';
+
+      var canvas = document.getElementById('flow-canvas');
+      var hero = document.querySelector('.hero');
+      if (!canvas || !hero) return;
+
+      var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      var gl = null;
+      try {
+        gl = canvas.getContext('webgl2', {
+          alpha: false,
+          antialias: false,
+          depth: false,
+          stencil: false,
+          premultipliedAlpha: false,
+          powerPreference: 'high-performance'
+        });
+      } catch (error) {}
+      if (!gl) return;
+
+      var floatBuffers = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
+      if (!floatBuffers) return;
+
+      var CONFIG = {
+        pressureIterations: 15,
+        velocityDissipation: 0.55,
+        dyeDissipation: 0.070,
+        vorticity: 42.0,
+        maxPointerSpeed: 620
+      };
+
+      var COLORS = {
+        mint: [0.22, 0.92, 0.82],
+        coral: [1.0, 0.42, 0.31],
+        blue: [0.34, 0.67, 1.0],
+        ivory: [0.82, 0.95, 0.9]
+      };
+
+      var EMITTERS = [
+        { x: 0.12, y: 0.64, angle: 0.11, speed: 650, interval: 0.62, phase: 0.4, color: COLORS.mint, dyeRate: 0.86, dyeRadius: 0.00030 },
+        { x: 0.88, y: 0.40, angle: Math.PI - 0.10, speed: 610, interval: 0.74, phase: 2.2, color: COLORS.coral, dyeRate: 0.77, dyeRadius: 0.00030 },
+        { x: 0.56, y: 0.07, angle: Math.PI / 2 + 0.10, speed: 560, interval: 0.86, phase: 4.6, color: COLORS.blue, dyeRate: 0.66, dyeRadius: 0.00034 }
+      ];
+
+      var vertexSource = `#version 300 es
+      precision highp float;
+      out vec2 vUv;
+      void main() {
+        vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+        vUv = p;
+        gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+      }`;
+
+      var advectSource = `#version 300 es
+      precision highp float;
+      uniform sampler2D uVelocity;
+      uniform sampler2D uSource;
+      uniform vec2 uTexel;
+      uniform float uDt;
+      uniform float uDissipation;
+      in vec2 vUv;
+      out vec4 fragColor;
+      void main() {
+        vec2 velocity = texture(uVelocity, vUv).xy;
+        vec2 coord = vUv - uDt * velocity * uTexel;
+        fragColor = texture(uSource, coord) * uDissipation;
+      }`;
+
+      var curlSource = `#version 300 es
+      precision highp float;
+      uniform sampler2D uVelocity;
+      uniform vec2 uTexel;
+      in vec2 vUv;
+      out vec4 fragColor;
+      void main() {
+        float L = texture(uVelocity, vUv - vec2(uTexel.x, 0.0)).y;
+        float R = texture(uVelocity, vUv + vec2(uTexel.x, 0.0)).y;
+        float B = texture(uVelocity, vUv - vec2(0.0, uTexel.y)).x;
+        float T = texture(uVelocity, vUv + vec2(0.0, uTexel.y)).x;
+        fragColor = vec4(0.5 * ((R - L) - (T - B)), 0.0, 0.0, 1.0);
+      }`;
+
+      var vorticitySource = `#version 300 es
+      precision highp float;
+      uniform sampler2D uVelocity;
+      uniform sampler2D uCurl;
+      uniform vec2 uTexel;
+      uniform float uDt;
+      uniform float uStrength;
+      in vec2 vUv;
+      out vec4 fragColor;
+      void main() {
+        float L = texture(uCurl, vUv - vec2(uTexel.x, 0.0)).r;
+        float R = texture(uCurl, vUv + vec2(uTexel.x, 0.0)).r;
+        float B = texture(uCurl, vUv - vec2(0.0, uTexel.y)).r;
+        float T = texture(uCurl, vUv + vec2(0.0, uTexel.y)).r;
+        float C = texture(uCurl, vUv).r;
+        vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
+        force /= length(force) + 0.0001;
+        force *= uStrength * C;
+        vec2 velocity = texture(uVelocity, vUv).xy + force * uDt;
+        fragColor = vec4(velocity, 0.0, 1.0);
+      }`;
+
+      var divergenceSource = `#version 300 es
+      precision highp float;
+      uniform sampler2D uVelocity;
+      uniform vec2 uTexel;
+      in vec2 vUv;
+      out vec4 fragColor;
+      void main() {
+        float L = texture(uVelocity, vUv - vec2(uTexel.x, 0.0)).x;
+        float R = texture(uVelocity, vUv + vec2(uTexel.x, 0.0)).x;
+        float B = texture(uVelocity, vUv - vec2(0.0, uTexel.y)).y;
+        float T = texture(uVelocity, vUv + vec2(0.0, uTexel.y)).y;
+        fragColor = vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0);
+      }`;
+
+      var pressureSource = `#version 300 es
+      precision highp float;
+      uniform sampler2D uPressure;
+      uniform sampler2D uDivergence;
+      uniform vec2 uTexel;
+      in vec2 vUv;
+      out vec4 fragColor;
+      void main() {
+        float L = texture(uPressure, vUv - vec2(uTexel.x, 0.0)).r;
+        float R = texture(uPressure, vUv + vec2(uTexel.x, 0.0)).r;
+        float B = texture(uPressure, vUv - vec2(0.0, uTexel.y)).r;
+        float T = texture(uPressure, vUv + vec2(0.0, uTexel.y)).r;
+        float d = texture(uDivergence, vUv).r;
+        fragColor = vec4((L + R + B + T - d) * 0.25, 0.0, 0.0, 1.0);
+      }`;
+
+      var gradientSource = `#version 300 es
+      precision highp float;
+      uniform sampler2D uPressure;
+      uniform sampler2D uVelocity;
+      uniform vec2 uTexel;
+      in vec2 vUv;
+      out vec4 fragColor;
+      void main() {
+        float L = texture(uPressure, vUv - vec2(uTexel.x, 0.0)).r;
+        float R = texture(uPressure, vUv + vec2(uTexel.x, 0.0)).r;
+        float B = texture(uPressure, vUv - vec2(0.0, uTexel.y)).r;
+        float T = texture(uPressure, vUv + vec2(0.0, uTexel.y)).r;
+        vec2 velocity = texture(uVelocity, vUv).xy - 0.5 * vec2(R - L, T - B);
+        fragColor = vec4(velocity, 0.0, 1.0);
+      }`;
+
+      var splatSource = `#version 300 es
+      precision highp float;
+      uniform sampler2D uSource;
+      uniform vec2 uPoint;
+      uniform vec3 uValue;
+      uniform float uRadius;
+      uniform float uAspect;
+      in vec2 vUv;
+      out vec4 fragColor;
+      void main() {
+        vec4 base = texture(uSource, vUv);
+        vec2 p = vUv - uPoint;
+        p.x *= uAspect;
+        float d = exp(-dot(p, p) / uRadius);
+        fragColor = base + vec4(uValue * d, 0.0);
+      }`;
+
+      var initVelocitySource = `#version 300 es
+      precision highp float;
+      uniform float uAmplitude;
+      in vec2 vUv;
+      out vec4 fragColor;
+      const float PI = 3.141592653589793;
+      float psi(vec2 p) {
+        return sin(PI * p.x + 0.4) * sin(PI * p.y)
+             + 0.42 * sin(2.0 * PI * p.x - 0.8) * sin(2.0 * PI * p.y + 0.3)
+             + 0.18 * sin(3.0 * PI * p.x + 1.3) * sin(2.0 * PI * p.y - 0.5);
+      }
+      void main() {
+        float eps = 0.002;
+        float dy = (psi(vUv + vec2(0.0, eps)) - psi(vUv - vec2(0.0, eps))) / (2.0 * eps);
+        float dx = (psi(vUv + vec2(eps, 0.0)) - psi(vUv - vec2(eps, 0.0))) / (2.0 * eps);
+        vec2 vel = vec2(dy, -dx) * uAmplitude;
+        fragColor = vec4(vel, 0.0, 1.0);
+      }`;
+
+      var renderSource = `#version 300 es
+      precision highp float;
+      uniform sampler2D uDye;
+      uniform float uTime;
+      in vec2 vUv;
+      out vec4 fragColor;
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+      }
+      void main() {
+        vec3 dye = max(texture(uDye, vUv).rgb, 0.0);
+        vec3 halo = texture(uDye, vUv + vec2(0.008, 0.0)).rgb
+                  + texture(uDye, vUv - vec2(0.008, 0.0)).rgb
+                  + texture(uDye, vUv + vec2(0.0, 0.008)).rgb
+                  + texture(uDye, vUv - vec2(0.0, 0.008)).rgb;
+        vec3 col = vec3(0.009, 0.035, 0.047) + (dye * 1.0 + halo * 0.16) * 12.5;
+        col = 1.0 - exp(-col * 1.16);
+        float lum = dot(col, vec3(0.299, 0.587, 0.114));
+        col = mix(vec3(lum), col, 1.28);
+        float vig = 1.0 - smoothstep(0.18, 0.88, length((vUv - 0.5) * vec2(1.12, 1.0)) * 0.86);
+        col *= mix(0.62, 1.0, vig);
+        float grain = hash(gl_FragCoord.xy + uTime * 0.35) - 0.5;
+        col += grain * 0.012;
+        fragColor = vec4(col, 1.0);
+      }`;
+
+      function compileShader(type, source) {
+        var shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          var log = gl.getShaderInfoLog(shader) || 'Shader compilation failed';
+          gl.deleteShader(shader);
+          throw new Error(log);
+        }
+        return shader;
+      }
+
+      var vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+
+      function createProgram(fragmentSource) {
+        var program = gl.createProgram();
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fragmentSource));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          throw new Error(gl.getProgramInfoLog(program) || 'Program link failed');
+        }
+        var uniforms = {};
+        var count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+        for (var i = 0; i < count; i++) {
+          var info = gl.getActiveUniform(program, i);
+          if (!info) continue;
+          uniforms[info.name] = gl.getUniformLocation(program, info.name);
+        }
+        return { program: program, uniforms: uniforms };
+      }
+
+      var P = {
+        advect: createProgram(advectSource),
+        curl: createProgram(curlSource),
+        vorticity: createProgram(vorticitySource),
+        divergence: createProgram(divergenceSource),
+        pressure: createProgram(pressureSource),
+        gradient: createProgram(gradientSource),
+        splat: createProgram(splatSource),
+        initVelocity: createProgram(initVelocitySource),
+        render: createProgram(renderSource)
+      };
+
+      gl.disable(gl.BLEND);
+      gl.disable(gl.DEPTH_TEST);
+      gl.disable(gl.CULL_FACE);
+
+      var vertexArray = gl.createVertexArray();
+      gl.bindVertexArray(vertexArray);
+
+      function bindFBO(target) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.fbo : null);
+        if (target) gl.viewport(0, 0, target.width, target.height);
+        else gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+
+      function createFBO(width, height) {
+        var texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, width, height, 0, gl.RGBA, gl.HALF_FLOAT, null);
+        var fbo = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+        if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+          throw new Error('Framebuffer incomplete');
+        }
+        return { texture: texture, fbo: fbo, width: width, height: height };
+      }
+
+      function createDoubleFBO(width, height) {
+        var first = createFBO(width, height);
+        var second = createFBO(width, height);
+        return {
+          width: width,
+          height: height,
+          read: first,
+          write: second,
+          swap: function () {
+            var temp = this.read;
+            this.read = this.write;
+            this.write = temp;
+          }
+        };
+      }
+
+      function deleteFBO(target) {
+        if (!target) return;
+        gl.deleteTexture(target.texture);
+        gl.deleteFramebuffer(target.fbo);
+      }
+
+      function disposeFields() {
+        [velocity, dye, pressure].forEach(function (pair) {
+          if (pair) { deleteFBO(pair.read); deleteFBO(pair.write); }
+        });
+        [curl, divergence].forEach(function (field) { if (field) deleteFBO(field); });
+      }
+
+      function clearTarget(target, r, g, b, a) {
+        bindFBO(target);
+        gl.clearColor(r || 0, g || 0, b || 0, a === undefined ? 0 : a);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+      }
+
+      function bindTexture(unit, texture) {
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+      }
+
+      function draw() { gl.drawArrays(gl.TRIANGLES, 0, 3); }
+
+      function splatVelocity(x, y, vx, vy, radius) {
+        gl.useProgram(P.splat.program);
+        bindTexture(0, velocity.read.texture);
+        gl.uniform1i(P.splat.uniforms.uSource, 0);
+        gl.uniform2f(P.splat.uniforms.uPoint, x, y);
+        gl.uniform3f(P.splat.uniforms.uValue, vx, vy, 0);
+        gl.uniform1f(P.splat.uniforms.uRadius, radius);
+        gl.uniform1f(P.splat.uniforms.uAspect, simW / simH);
+        bindFBO(velocity.write);
+        draw();
+        velocity.swap();
+      }
+
+      function splatDye(x, y, color, intensity, radius) {
+        gl.useProgram(P.splat.program);
+        bindTexture(0, dye.read.texture);
+        gl.uniform1i(P.splat.uniforms.uSource, 0);
+        gl.uniform2f(P.splat.uniforms.uPoint, x, y);
+        gl.uniform3f(P.splat.uniforms.uValue, color[0] * intensity, color[1] * intensity, color[2] * intensity);
+        gl.uniform1f(P.splat.uniforms.uRadius, radius);
+        gl.uniform1f(P.splat.uniforms.uAspect, simW / simH);
+        bindFBO(dye.write);
+        draw();
+        dye.swap();
+      }
+
+      function injectSplat(x, y, vx, vy, color, intensity, dyeRadius, velocityRadius) {
+        splatVelocity(x, y, vx, vy, velocityRadius || 0.0016);
+        splatDye(x, y, color, intensity, dyeRadius || 0.0009);
+      }
+
+      var simW = 0;
+      var simH = 0;
+      var velocity = null;
+      var dye = null;
+      var pressure = null;
+      var curl = null;
+      var divergence = null;
+      var simTime = 0;
+      var autoEnabled = false;
+      var pointerReady = false;
+      var isVisible = true;
+
+      var pointer = {
+        x: 0.5, y: 0.5, lastX: 0.5, lastY: 0.5,
+        hasLast: false, moved: false, movedX: 0, movedY: 0,
+        down: false, pendingBurst: false, lastDye: -1
+      };
+
+      function buildField(width, height, renderWidth, renderHeight) {
+        disposeFields();
+        simW = width;
+        simH = height;
+        velocity = createDoubleFBO(width, height);
+        dye = createDoubleFBO(Math.round(width * 1.4), Math.round(height * 1.4));
+        pressure = createDoubleFBO(width, height);
+        curl = createFBO(width, height);
+        divergence = createFBO(width, height);
+        canvas.width = renderWidth;
+        canvas.height = renderHeight;
+
+        clearTarget(velocity.read);
+        clearTarget(velocity.write);
+        clearTarget(dye.read);
+        clearTarget(dye.write);
+        clearTarget(pressure.read);
+        clearTarget(pressure.write);
+        clearTarget(curl);
+        clearTarget(divergence);
+      }
+
+      function seedScene() {
+        simTime = 0;
+        injectSplat(0.16, 0.62, 560, 90, COLORS.mint, 0.42, 0.0018, 0.0023);
+        injectSplat(0.84, 0.43, -530, 80, COLORS.coral, 0.34, 0.0018, 0.0022);
+        injectSplat(0.57, 0.10, 90, 500, COLORS.blue, 0.28, 0.0020, 0.0024);
+        injectSplat(0.70, 0.88, -200, -420, COLORS.ivory, 0.3, 0.0008, 0.0020);
+        injectSplat(0.32, 0.84, 300, -350, COLORS.mint, 0.24, 0.0008, 0.0019);
+        injectSplat(0.57, 0.52, -160, 180, COLORS.blue, 0.2, 0.0012, 0.0024);
+      }
+
+      function initializeVortexField() {
+        gl.useProgram(P.initVelocity.program);
+        gl.uniform1f(P.initVelocity.uniforms.uAmplitude, 72.0);
+        bindFBO(velocity.read);
+        draw();
+      }
+
+      function advect(target, source, dissipation) {
+        gl.useProgram(P.advect.program);
+        bindTexture(0, velocity.read.texture);
+        bindTexture(1, source.texture);
+        gl.uniform1i(P.advect.uniforms.uVelocity, 0);
+        gl.uniform1i(P.advect.uniforms.uSource, 1);
+        gl.uniform2f(P.advect.uniforms.uTexel, 1 / velocity.read.width, 1 / velocity.read.height);
+        gl.uniform1f(P.advect.uniforms.uDt, advect.dt);
+        gl.uniform1f(P.advect.uniforms.uDissipation, dissipation);
+        bindFBO(target);
+        draw();
+      }
+
+      function step(dt) {
+        simTime += dt;
+
+        if (autoEnabled) injectAuto(dt);
+
+        // Velocity advection, then pointer forces and dye.
+        advect.dt = dt;
+        advect(velocity.write, velocity.read, Math.exp(-dt * CONFIG.velocityDissipation));
+        velocity.swap();
+
+        if (pointerReady) injectPointer();
+
+        // Vorticity confinement
+        gl.useProgram(P.curl.program);
+        bindTexture(0, velocity.read.texture);
+        gl.uniform1i(P.curl.uniforms.uVelocity, 0);
+        gl.uniform2f(P.curl.uniforms.uTexel, 1 / velocity.read.width, 1 / velocity.read.height);
+        bindFBO(curl);
+        draw();
+
+        gl.useProgram(P.vorticity.program);
+        bindTexture(0, velocity.read.texture);
+        bindTexture(1, curl.texture);
+        gl.uniform1i(P.vorticity.uniforms.uVelocity, 0);
+        gl.uniform1i(P.vorticity.uniforms.uCurl, 1);
+        gl.uniform2f(P.vorticity.uniforms.uTexel, 1 / velocity.read.width, 1 / velocity.read.height);
+        gl.uniform1f(P.vorticity.uniforms.uDt, dt);
+        gl.uniform1f(P.vorticity.uniforms.uStrength, CONFIG.vorticity);
+        bindFBO(velocity.write);
+        draw();
+        velocity.swap();
+
+        // Divergence
+        gl.useProgram(P.divergence.program);
+        bindTexture(0, velocity.read.texture);
+        gl.uniform1i(P.divergence.uniforms.uVelocity, 0);
+        gl.uniform2f(P.divergence.uniforms.uTexel, 1 / velocity.read.width, 1 / velocity.read.height);
+        bindFBO(divergence);
+        draw();
+
+        // Pressure projection
+        clearTarget(pressure.read);
+        gl.useProgram(P.pressure.program);
+        gl.uniform1i(P.pressure.uniforms.uPressure, 0);
+        gl.uniform1i(P.pressure.uniforms.uDivergence, 1);
+        gl.uniform2f(P.pressure.uniforms.uTexel, 1 / pressure.read.width, 1 / pressure.read.height);
+        for (var i = 0; i < CONFIG.pressureIterations; i++) {
+          bindTexture(0, pressure.read.texture);
+          bindTexture(1, divergence.texture);
+          bindFBO(pressure.write);
+          draw();
+          pressure.swap();
+        }
+
+        // Subtract pressure gradient
+        gl.useProgram(P.gradient.program);
+        bindTexture(0, pressure.read.texture);
+        bindTexture(1, velocity.read.texture);
+        gl.uniform1i(P.gradient.uniforms.uPressure, 0);
+        gl.uniform1i(P.gradient.uniforms.uVelocity, 1);
+        gl.uniform2f(P.gradient.uniforms.uTexel, 1 / velocity.read.width, 1 / velocity.read.height);
+        bindFBO(velocity.write);
+        draw();
+        velocity.swap();
+
+        // Dye advection with the projected velocity field
+        advect.dt = dt;
+        advect(dye.write, dye.read, Math.exp(-dt * CONFIG.dyeDissipation));
+        dye.swap();
+      }
+
+      function injectAuto(dt) {
+        for (var i = 0; i < EMITTERS.length; i++) {
+          var e = EMITTERS[i];
+          var phase = simTime * 0.72 + e.phase;
+          var x = e.x + Math.sin(phase * 0.58) * 0.022;
+          var y = e.y + Math.cos(phase * 0.73) * 0.12;
+          if (i < 2) x = e.x;
+          var angle = e.angle + Math.sin(phase) * 0.25;
+          var speed = e.speed * (0.88 + 0.12 * Math.sin(phase * 1.37));
+          x = Math.max(0.03, Math.min(0.97, x));
+          y = Math.max(0.05, Math.min(0.95, y));
+
+          // A continuous, slowly breathing dye filament.
+          var gate = 0.55 + 0.45 * Math.sin(simTime * 0.31 + e.phase * 1.6);
+          splatDye(x, y, e.color, e.dyeRate * dt * (0.28 + 0.72 * gate), e.dyeRadius);
+
+          // Periodic impulses keep the velocity field energetic and animated.
+          if (simTime - e.last >= e.interval) {
+            e.last = simTime;
+            splatVelocity(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, 0.0017);
+          }
+        }
+      }
+
+      function injectPointer() {
+        if (pointer.pendingBurst) {
+          pointer.pendingBurst = false;
+          var blend = Math.max(0, Math.min(1, pointer.x));
+          var burstColor = [
+            COLORS.mint[0] * (1 - blend) + COLORS.coral[0] * blend,
+            0.82,
+            0.78
+          ];
+          injectSplat(pointer.x, pointer.y, 0, 0, burstColor, 0.07, 0.0006, 0.0016);
+        }
+        if (pointer.moved) {
+          var vx = pointer.movedX * simW * 24;
+          var vy = pointer.movedY * simH * 24;
+          var speed = Math.sqrt(vx * vx + vy * vy);
+          var distance = Math.sqrt(pointer.movedX * pointer.movedX + pointer.movedY * pointer.movedY);
+          pointer.movedX = 0;
+          pointer.movedY = 0;
+          pointer.moved = false;
+          if (pointer.down && distance > 0.00035 && speed > 5) {
+            if (speed > CONFIG.maxPointerSpeed) {
+              vx *= CONFIG.maxPointerSpeed / speed;
+              vy *= CONFIG.maxPointerSpeed / speed;
+            }
+            var x = Math.max(0.02, Math.min(0.98, pointer.x));
+            var y = Math.max(0.02, Math.min(0.98, pointer.y));
+            splatVelocity(x, y, vx, vy, 0.0014);
+            if (pointer.down && simTime - pointer.lastDye > 0.075) {
+              pointer.lastDye = simTime;
+              splatDye(x, y, COLORS.ivory, 0.03, 0.00038);
+            }
+          }
+        }
+      }
+
+      function resizeSimulation() {
+        var rect = hero.getBoundingClientRect();
+        var cssWidth = rect.width;
+        var cssHeight = rect.height;
+        if (cssWidth < 2 || cssHeight < 2) return;
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        var renderScale = Math.min(dpr, 2340 / Math.max(cssWidth, cssHeight));
+        var renderWidth = Math.max(1, Math.round(cssWidth * renderScale));
+        var renderHeight = Math.max(1, Math.round(cssHeight * renderScale));
+
+        var maxDimension = cssWidth < 720 ? 560 : 720;
+        var width;
+        var height;
+        if (cssWidth >= cssHeight) {
+          width = maxDimension;
+          height = Math.round(maxDimension * cssHeight / cssWidth);
+        } else {
+          height = maxDimension;
+          width = Math.round(maxDimension * cssWidth / cssHeight);
+        }
+        width = Math.max(96, width);
+        height = Math.max(96, height);
+
+        if (width === simW && height === simH && canvas.width === renderWidth && canvas.height === renderHeight) return;
+
+        buildField(width, height, renderWidth, renderHeight);
+        seedScene();
+        initializeVortexField();
+        EMITTERS.forEach(function (emitter, index) {
+          emitter.last = simTime - emitter.interval * (0.45 + index * 0.17);
+        });
+        autoEnabled = true;
+        for (var n = 0; n < 26; n++) step(1 / 36);
+        pointerReady = true;
+        render(simTime);
+        canvas.classList.add('is-ready');
+        hero.classList.add('has-webgl');
+
+        if (!motionQuery.matches) start();
+      }
+
+      function render(time) {
+        bindFBO(null);
+        gl.useProgram(P.render.program);
+        bindTexture(0, dye.read.texture);
+        gl.uniform1i(P.render.uniforms.uDye, 0);
+        gl.uniform1f(P.render.uniforms.uTime, time);
+        draw();
+      }
+
+      var running = false;
+      var rafId = 0;
+      var lastFrame = 0;
+
+      function frame(now) {
+        if (!running) return;
+        rafId = window.requestAnimationFrame(frame);
+        var dt = (now - lastFrame) / 1000;
+        lastFrame = now;
+        if (!(dt > 0)) return;
+        dt = Math.min(dt, 1 / 30);
+        step(dt);
+        render(simTime);
+      }
+
+      function start() {
+        if (running || motionQuery.matches || !isVisible || document.hidden || !dye) return;
+        running = true;
+        lastFrame = performance.now();
+        rafId = window.requestAnimationFrame(frame);
+      }
+
+      function stop() {
+        running = false;
+        if (rafId) window.cancelAnimationFrame(rafId);
+        rafId = 0;
+        pointer.moved = false;
+        pointer.movedX = 0;
+        pointer.movedY = 0;
+        pointer.hasLast = false;
+      }
+
+      function pageVisibility() {
+        if (document.hidden) stop();
+        else start();
+      }
+
+      function motionPreference() {
+        if (motionQuery.matches) stop();
+        else start();
+      }
+
+      document.addEventListener('visibilitychange', pageVisibility);
+      if (motionQuery.addEventListener) motionQuery.addEventListener('change', motionPreference);
+      else if (motionQuery.addListener) motionQuery.addListener(motionPreference);
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          isVisible = entries[0].isIntersecting;
+          if (isVisible) start();
+          else stop();
+        }, { threshold: 0.02 });
+        observer.observe(hero);
+      }
+
+      function pointerPosition(event) {
+        var rect = hero.getBoundingClientRect();
+        return {
+          x: (event.clientX - rect.left) / rect.width,
+          y: 1 - (event.clientY - rect.top) / rect.height
+        };
+      }
+
+      hero.addEventListener('pointermove', function (event) {
+        if (event.pointerType === 'touch' && !pointer.down) return;
+        var p = pointerPosition(event);
+        if (pointer.hasLast && pointer.down) {
+          pointer.movedX += p.x - pointer.lastX;
+          pointer.movedY += p.y - pointer.lastY;
+          pointer.moved = true;
+        }
+        pointer.x = p.x;
+        pointer.y = p.y;
+        pointer.lastX = p.x;
+        pointer.lastY = p.y;
+        pointer.hasLast = true;
+      }, { passive: true });
+
+      hero.addEventListener('pointerdown', function (event) {
+        if (event.pointerType === 'touch') return;
+        var p = pointerPosition(event);
+        pointer.x = p.x;
+        pointer.y = p.y;
+        pointer.lastX = p.x;
+        pointer.lastY = p.y;
+        pointer.movedX = 0;
+        pointer.movedY = 0;
+        pointer.moved = false;
+        pointer.hasLast = true;
+        pointer.down = true;
+        pointer.pendingBurst = true;
+      }, { passive: true });
+
+      window.addEventListener('pointerup', function () {
+        pointer.down = false;
+        pointer.hasLast = false;
+        pointer.moved = false;
+        pointer.movedX = 0;
+        pointer.movedY = 0;
+      }, { passive: true });
+
+      window.addEventListener('pointercancel', function () {
+        pointer.down = false;
+        pointer.hasLast = false;
+        pointer.moved = false;
+        pointer.movedX = 0;
+        pointer.movedY = 0;
+      }, { passive: true });
+
+      hero.addEventListener('pointerleave', function () {
+        pointer.hasLast = false;
+      }, { passive: true });
+
+      canvas.addEventListener('webglcontextlost', function (event) {
+        event.preventDefault();
+        stop();
+        canvas.classList.remove('is-ready');
+      });
+
+      var resizeTimer = 0;
+      window.addEventListener('resize', function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(resizeSimulation, 180);
+      }, { passive: true });
+
+      try {
+        resizeSimulation();
+        if (gl.getError() !== gl.NO_ERROR) {
+          throw new Error('WebGL runtime error after initialization');
+        }
+      } catch (error) {
+        if (window.console && console.warn) console.warn('[flow] Fallback background in use:', error.message || error);
+        canvas.classList.remove('is-ready');
+        hero.classList.remove('has-webgl');
+      }
+    })();
+
+  </script>
 </body>
 </html>
