@@ -379,6 +379,8 @@
       font-family: var(--mono); font-size: 10px; line-height: 1.9; letter-spacing: 0.02em;
       text-transform: uppercase; color: rgba(8, 41, 47, 0.38);
     }
+    .rail-marks { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+    .rail-marks img { display: block; width: 56px; height: 56px; object-fit: contain; }
 
     /* ============ Mobile index ============ */
     .mobile-index { display: none; }
@@ -651,6 +653,40 @@
     .pub-cite strong { color: var(--ink); font-weight: 600; }
     .pub-cite .zh, .pub-cite .en { display: inline; }
 
+    /* ============ 08 Study Resources ============ */
+    .resource-groups {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 38px; padding-top: 4px;
+    }
+    .resource-group { border-top: 1px solid var(--line-strong); padding-top: 18px; }
+    .resource-group-title {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink);
+    }
+    .resource-links { margin-top: 2px; }
+    .resource-link {
+      display: grid; grid-template-columns: minmax(0, 1fr) 18px; gap: 14px;
+      align-items: start; padding: 15px 0; border-bottom: 1px solid var(--line);
+    }
+    .resource-copy { display: block; min-width: 0; }
+    .resource-link:last-child { border-bottom: 0; padding-bottom: 0; }
+    .resource-name {
+      display: block; font-family: var(--serif); font-size: 19px; line-height: 1.45;
+      color: var(--ink); transition: color 0.25s var(--ease);
+    }
+    .resource-domain {
+      display: block; margin-top: 4px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; color: var(--muted);
+    }
+    .resource-link:hover .resource-name { color: var(--accent-ink); }
+    .resource-arrow {
+      font-family: var(--mono); font-size: 15px; line-height: 1.6; color: var(--muted);
+      transition: transform 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .resource-link:hover .resource-arrow {
+      color: var(--accent-ink); transform: translate(2px, -2px);
+    }
+
     /* ============ Footer ============ */
     .site-footer {
       position: relative; z-index: 4;
@@ -663,6 +699,8 @@
       padding: 30px clamp(22px, 5vw, 64px);
     }
     .footer-identity { display: flex; align-items: center; gap: 14px; }
+    .footer-institution { display: flex; align-items: center; gap: 12px; }
+    .footer-institution img { display: block; width: 44px; height: 44px; object-fit: contain; }
     .footer-mark {
       display: inline-flex; align-items: center; justify-content: center;
       width: 34px; height: 34px; border: 1px solid rgba(244, 239, 230, 0.25); border-radius: 50%;
@@ -681,6 +719,7 @@
     @media (max-width: 1180px) {
       .layout { grid-template-columns: 192px minmax(0, 1fr); gap: 40px; }
       .rail-label { font-size: 15.5px; }
+      .resource-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 920px) {
       .hero-hint { display: none; }
@@ -741,6 +780,7 @@
       .btn { min-height: 46px; padding: 11px 18px; font-size: 12px; }
       .hero-foot { margin-top: 24px; padding-top: 14px; font-size: 13px; gap: 10px 18px; }
       .hero-eq, .hero-hint, .hero-status { display: none; }
+      .resource-groups { grid-template-columns: 1fr; gap: 28px; }
       .hero__grid { background-size: 54px 54px; opacity: 0.55; }
       .chapters { padding-top: 34px; }
       .chapter { margin-top: 48px; padding-top: 38px; }
@@ -913,6 +953,7 @@
         <a href="#recruiting"><span class="m-num">05</span><span class="zh">招生</span><span class="en">Recruiting</span></a>
         <a href="#contact"><span class="m-num">06</span><span class="zh">联系</span><span class="en">Contact</span></a>
         <a href="#publications"><span class="m-num">07</span><span class="zh">论文</span><span class="en">Publications</span></a>
+        <a href="#resources"><span class="m-num">08</span><span class="zh">资源</span><span class="en">Resources</span></a>
       </div>
     </nav>
 
@@ -920,7 +961,7 @@
       <aside class="rail" aria-label="栏目导航 / Section navigation">
         <div class="rail-head">
           <span class="rail-kicker">Contents</span>
-          <span class="rail-count">07</span>
+          <span class="rail-count">08</span>
         </div>
         <nav class="rail-nav">
           <a href="#research" class="is-active"><span class="rail-num">01</span><span class="rail-label"><span class="zh">研究方向</span><span class="en">Research Interests</span></span></a>
@@ -930,9 +971,14 @@
           <a href="#recruiting"><span class="rail-num">05</span><span class="rail-label"><span class="zh">招收硕士研究生</span><span class="en">Recruiting Master's Students</span></span></a>
           <a href="#contact"><span class="rail-num">06</span><span class="rail-label"><span class="zh">联系方式</span><span class="en">Contact</span></span></a>
           <a href="#publications"><span class="rail-num">07</span><span class="rail-label"><span class="zh">发表论文</span><span class="en">Publications</span></span></a>
+          <a href="#resources"><span class="rail-num">08</span><span class="rail-label"><span class="zh">学习资源</span><span class="en">Study Resources</span></span></a>
         </nav>
         <div class="rail-foot">
           <a class="rail-top" href="#top"><span class="zh">返回顶部</span><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+          <div class="rail-marks" role="img" aria-label="Jiangxi Normal University, School of Mathematics and Statistics">
+            <img src="jxnu-emblem.png" alt="" />
+            <img src="math-stats-emblem.png" alt="" />
+          </div>
           <p class="rail-university">Jiangxi Normal University<br />School of Mathematics and Statistics</p>
         </div>
       </aside>
@@ -1509,6 +1555,70 @@
       </div>
     
         </section>
+
+        <!-- ============ 08 Study Resources ============ -->
+        <section class="chapter" id="resources" data-no="08">
+          <header class="chapter-head">
+            <div class="chapter-meta">
+              <span class="chapter-no">08</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+              <span class="chapter-tag" lang="en">Useful Links</span>
+            </div>
+            <h2 class="chapter-title"><span class="zh">学习资源</span><span class="en">Study Resources</span></h2>
+          </header>
+          <div class="resource-groups">
+            <div class="resource-group">
+              <h3 class="resource-group-title"><span class="zh">课程</span><span class="en">Courses</span></h3>
+              <div class="resource-links">
+                <a class="resource-link" href="https://ocw.mit.edu/courses/18-336-numerical-methods-for-partial-differential-equations-spring-2009/pages/lecture-notes/" target="_blank" rel="noopener noreferrer">
+                  <span class="resource-copy">
+                    <span class="resource-name"><span class="zh">MIT 18.336 偏微分方程数值方法（课程讲义）</span><span class="en">MIT 18.336 Numerical Methods for PDEs (Lecture Notes)</span></span>
+                    <span class="resource-domain">ocw.mit.edu</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="resource-group">
+              <h3 class="resource-group-title"><span class="zh">基金与项目</span><span class="en">Funding &amp; Projects</span></h3>
+              <div class="resource-links">
+                <a class="resource-link" href="https://kd.nsfc.cn/finalProjectInit" target="_blank" rel="noopener noreferrer">
+                  <span class="resource-copy">
+                    <span class="resource-name"><span class="zh">国家自然科学基金大数据知识管理</span><span class="en">NSFC Big Data Knowledge Management</span></span>
+                    <span class="resource-domain">kd.nsfc.cn</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="resource-link" href="https://grants.nsfc.gov.cn/auth/#/passport/login" target="_blank" rel="noopener noreferrer">
+                  <span class="resource-copy">
+                    <span class="resource-name"><span class="zh">国家自然科学基金门户网</span><span class="en">NSFC Grants Portal</span></span>
+                    <span class="resource-domain">grants.nsfc.gov.cn</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="resource-group">
+              <h3 class="resource-group-title"><span class="zh">学者主页</span><span class="en">Scholars</span></h3>
+              <div class="resource-links">
+                <a class="resource-link" href="https://www.math.purdue.edu/~shen7/" target="_blank" rel="noopener noreferrer">
+                  <span class="resource-copy">
+                    <span class="resource-name"><span class="zh">沈捷主页</span><span class="en">Jie Shen's Homepage</span></span>
+                    <span class="resource-domain">math.purdue.edu</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="resource-link" href="https://personal.ntu.edu.sg/lilian/" target="_blank" rel="noopener noreferrer">
+                  <span class="resource-copy">
+                    <span class="resource-name"><span class="zh">王立联主页</span><span class="en">Li-Lian Wang's Homepage</span></span>
+                    <span class="resource-domain">personal.ntu.edu.sg</span>
+                  </span>
+                  <span class="resource-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </main>
@@ -1518,6 +1628,10 @@
       <div class="footer-identity">
         <span class="footer-mark" aria-hidden="true">HD</span>
         <span class="footer-name"><span class="zh">胡冬冬</span><span class="en">Dongdong Hu</span></span>
+      </div>
+      <div class="footer-institution" role="img" aria-label="Jiangxi Normal University, School of Mathematics and Statistics">
+        <img src="jxnu-emblem.png" alt="" />
+        <img src="math-stats-emblem.png" alt="" />
       </div>
       <p class="footer-note">Jiangxi Normal University · School of Mathematics and Statistics</p>
       <a class="footer-top" href="#top"><span class="zh">返回顶部</span><span class="en">Top</span> <span aria-hidden="true">↑</span></a>
