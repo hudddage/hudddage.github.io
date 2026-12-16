@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>胡冬冬 | 硕士研究生导师 — 江西师范大学</title>
-  <meta name="description" content="胡冬冬，江西师范大学数学与统计学院硕士研究生导师，研究方向为非线性偏微分方程数值解法、保结构算法、机器学习。 Dongdong Hu, Master's Supervisor at the School of Mathematics and Statistics, Jiangxi Normal University." />
+  <meta name="description" content="胡冬冬，江西师范大学数学与统计学院硕士研究生导师，研究方向为非线性偏微分方程数值解法、保结构算法。 Dongdong Hu, Master's Supervisor at the School of Mathematics and Statistics, Jiangxi Normal University." />
   <meta name="theme-color" content="#04151c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -238,19 +238,13 @@
       color: #f5f0e5;
       text-shadow: 0 10px 40px rgba(0, 0, 0, 0.22);
     }
-    body.lang-en .hero-name {
-      font-family: var(--display); font-weight: 500;
-      font-size: clamp(42px, 4.4vw, 52px); line-height: 0.92; letter-spacing: -0.02em;
-    }
     .hero-latin {
       display: block; margin-top: 2px;
       font-family: var(--display); font-style: italic;
       font-size: clamp(22px, 2.2vw, 34px); line-height: 1.1;
       color: var(--cyan);
     }
-    body.lang-en .hero-latin {
-      font-family: var(--serif); font-style: normal; letter-spacing: 0.12em;
-    }
+    body.lang-en .hero-latin { display: none; }
     .hero-position {
       margin-top: 20px; max-width: 760px;
       font-size: 21px; line-height: 1.7; color: rgba(244, 239, 230, 0.84);
@@ -287,7 +281,7 @@
       width: 100%; max-width: 1080px; margin-top: 28px; padding-top: 18px;
       border-top: 1px solid rgba(244, 239, 230, 0.16);
       color: rgba(244, 239, 230, 0.51);
-      font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
     }
     .scroll-cue { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
     .scroll-cue::before {
@@ -487,18 +481,27 @@
     .overview-note p { font-size: 16px; line-height: 1.9; color: var(--muted); }
     .overview-note em { color: var(--ink); }
     .overview-note strong { color: var(--ink); font-weight: 500; }
+    .service-list { display: grid; gap: 11px; margin-top: 6px; }
+    .service-list li {
+      position: relative; padding-left: 16px;
+      font-size: 16px; line-height: 1.75; color: var(--ink);
+    }
+    .service-list li::before {
+      content: ""; position: absolute; left: 0; top: 0.72em;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--accent-ink);
+    }
 
     /* ============ 03 Projects ============ */
     .project-table { width: 100%; border-collapse: collapse; }
     .project-table th {
       padding: 0 14px 14px 0; border-bottom: 1px solid var(--line-strong);
       text-align: left; vertical-align: bottom;
-      font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+      font-family: var(--mono); font-size: 15px; font-weight: 500;
       letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
     }
     .project-table td {
       padding: 21px 14px 21px 0; border-bottom: 1px solid var(--line);
-      vertical-align: top; font-size: 16px; line-height: 1.7; color: var(--text);
+      vertical-align: top; font-size: 15px; line-height: 1.7; color: var(--text);
     }
     .project-table tr:last-child td { border-bottom: 0; }
     .project-table th:last-child, .project-table td:last-child { padding-right: 0; }
@@ -507,12 +510,18 @@
     .project-table .col-role { width: 11%; }
     .project-table .col-amount { width: 13%; white-space: nowrap; }
     .project-title {
-      font-family: var(--serif); font-size: 20px; line-height: 1.6; color: var(--ink);
+      font-family: var(--serif); font-size: 15px; line-height: 1.7; color: var(--ink);
       letter-spacing: 0.005em;
     }
-    .project-amount { font-family: var(--display); font-size: 25px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+    .project-amount {
+      font-family: "Times New Roman", var(--sans);
+      font-size: 15px; font-weight: 400; color: var(--ink);
+      font-variant-numeric: lining-nums; white-space: nowrap;
+    }
     .project-amount .zh, .project-amount .en { display: inline; }
     .project-table .en { font-family: var(--sans); }
+    .project-table .project-amount .en,
+    .project-amount .zh { font-family: "Times New Roman", var(--sans); }
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
       justify-self: start;
@@ -524,6 +533,7 @@
     .pill-role { border-color: rgba(26, 141, 132, 0.38); color: var(--cyan-deep); }
     .pill-join { border-color: var(--line-strong); color: var(--muted); }
     .fund-text { display: block; line-height: 1.8; color: var(--muted); font-size: 15px; }
+    .project-role { display: block; line-height: 1.8; color: var(--ink); font-size: 15px; }
     .mobile-label { display: none; }
 
     /* ============ 04 Awards ============ */
@@ -732,13 +742,12 @@
       .portrait-monogram { font-size: 52px; }
       .hero-kicker { font-size: 12px; letter-spacing: 0.1em; }
       .hero-name { font-size: clamp(38px, 7vw, 48px); }
-      body.lang-en .hero-name { font-size: clamp(32px, 6vw, 40px); }
       .hero-latin { font-size: clamp(22px, 5.2vw, 30px); }
       .hero-position { margin-top: 16px; font-size: 17px; line-height: 1.7; }
       .hero-tagline { margin-top: 10px; font-size: 12px; letter-spacing: 0.06em; }
       .hero-actions { margin-top: 22px; gap: 12px; }
       .btn { min-height: 46px; padding: 11px 18px; font-size: 12px; }
-      .hero-foot { margin-top: 24px; padding-top: 14px; font-size: 11px; gap: 10px 18px; }
+      .hero-foot { margin-top: 24px; padding-top: 14px; font-size: 13px; gap: 10px 18px; }
       .hero-eq, .hero-hint, .hero-status { display: none; }
       .hero__grid { background-size: 54px 54px; opacity: 0.55; }
       .chapters { padding-top: 34px; }
@@ -766,18 +775,18 @@
       .project-table tr { padding: 18px 0 19px; border-bottom: 1px solid var(--line); }
       .project-table tr:last-child { border-bottom: 0; }
       .project-table td {
-        display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px;
-        padding: 3px 0; border: 0; font-size: 16px;
+        display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px;
+        padding: 3px 0; border: 0; font-size: 15px;
       }
       .project-table td:first-child { margin-bottom: 8px; }
       .project-table .col-name, .project-table .col-source, .project-table .col-role, .project-table .col-amount { width: auto; white-space: normal; }
       .project-table .col-amount { white-space: normal; }
-      .project-title { font-size: 20px; }
-      .project-amount { font-size: 23px; }
+      .project-title { font-size: 15px; }
+      .project-amount { font-size: 15px; }
       .mobile-label {
         display: block; padding-top: 4px;
-        font-family: var(--mono); font-size: 11px; line-height: 1.6; letter-spacing: 0.06em;
-        text-transform: uppercase; color: var(--muted);
+        font-family: var(--mono); font-size: 15px; line-height: 1.6; letter-spacing: 0.06em;
+        text-transform: uppercase; color: var(--muted); white-space: nowrap;
       }
       .award-row { grid-template-columns: 1fr; gap: 7px; padding: 20px 0 22px; }
       .award-date { font-size: 32px; }
@@ -819,12 +828,11 @@
       .portrait { width: 196px; height: 196px; margin-bottom: 14px; }
       .portrait-monogram { font-size: 64px; }
       .hero-name { font-size: clamp(42px, 6.4vh, 52px); }
-      body.lang-en .hero-name { font-size: clamp(36px, 5.6vh, 44px); }
       .hero-latin { font-size: 28px; }
       .hero-position { margin-top: 16px; font-size: 19px; }
       .hero-tagline { font-size: 12.5px; }
       .hero-actions { margin-top: 21px; }
-      .hero-foot { margin-top: 22px; font-size: 11px; }
+      .hero-foot { margin-top: 22px; font-size: 13px; }
     }
     @media (max-width: 340px) {
       body.lang-en .hero { min-height: 880px; }
@@ -883,7 +891,7 @@
           <span class="en"><strong>Jiangxi Normal University</strong> · School of Mathematics and Statistics<br />Ph.D. · Associate Professor · Master's Supervisor</span>
         </p>
         <p class="hero-tagline">
-          <span class="zh">保结构算法 · 自适应时间步 · 科学计算可视化</span>
+          <span class="zh">保结构算法 · 时间自适应算法 · 科学计算可视化</span>
           <span class="en">Structure-preserving methods · Adaptive time stepping · Scientific computing</span>
         </p>
         <div class="hero-actions">
@@ -985,13 +993,6 @@
             <article class="research-item">
               <span class="research-index">05</span>
               <div class="research-body">
-                <h3 class="research-title"><span class="zh">机器学习</span><span class="en">Machine Learning</span></h3>
-                <p><span class="zh">物理信息神经网络（PINN）等机器学习方法在 PDE 求解中的应用。</span><span class="en">Applications of machine-learning methods, including physics-informed neural networks (PINN), to PDEs.</span></p>
-              </div>
-            </article>
-            <article class="research-item">
-              <span class="research-index">06</span>
-              <div class="research-body">
                 <h3 class="research-title"><span class="zh">有界/无界区域谱方法</span><span class="en">Spectral Methods on Bounded/Unbounded Domains</span></h3>
                 <p><span class="zh">无界区域问题 Galerkin 谱方法、线性代数方程组快速算法。</span><span class="en">Galerkin spectral methods for problems on unbounded domains, and fast algorithms for systems of linear equations.</span></p>
               </div>
@@ -1020,7 +1021,6 @@
                 <li><span class="focus-num">02</span><span><span class="zh">先验 / 后验误差估计</span><span class="en">A priori / a posteriori error estimates</span></span></li>
                 <li><span class="focus-num">03</span><span><span class="zh">线性代数方程组的快速算法</span><span class="en">Fast algorithms for systems of linear equations</span></span></li>
                 <li><span class="focus-num">04</span><span><span class="zh">有界或无界区域问题的 Galerkin 谱方法</span><span class="en">Galerkin spectral methods on bounded or unbounded domains</span></span></li>
-                <li><span class="focus-num">05</span><span><span class="zh">物理信息神经网络算法（PINN）</span><span class="en">Physics-informed neural networks (PINN)</span></span></li>
               </ul>
             </div>
             <div class="overview-notes">
@@ -1033,10 +1033,12 @@
               </div>
               <div class="overview-note">
                 <span class="note-label" lang="en">Service</span>
-                <p>
-                  <span class="zh">担任<strong>国家自然科学基金项目评审专家</strong>、<strong>教育部硕士研究生学位论文评审专家</strong>、<strong>中国仿真学会仿真算法专委会委员</strong>、<strong>美国数学评论（Mathematical Reviews）评论员</strong>。</span>
-                  <span class="en">He serves as a <strong>reviewer for NSFC projects</strong>, a <strong>master's thesis reviewer for the Ministry of Education</strong>, a <strong>committee member of the Simulation Algorithms Committee of the China Simulation Society</strong>, and a <strong>reviewer for Mathematical Reviews (AMS)</strong>.</span>
-                </p>
+                <ul class="service-list">
+                  <li><span class="zh">国家自然科学基金项目评审专家</span><span class="en">Reviewer for NSFC projects</span></li>
+                  <li><span class="zh">教育部硕士研究生学位论文评审专家</span><span class="en">Master's thesis reviewer for the Ministry of Education</span></li>
+                  <li><span class="zh">中国仿真学会仿真算法专委会委员</span><span class="en">Committee member of the Simulation Algorithms Committee of the China Simulation Society</span></li>
+                  <li><span class="zh">美国数学评论（Mathematical Reviews）评论员</span><span class="en">Reviewer for Mathematical Reviews (AMS)</span></li>
+                </ul>
               </div>
             </div>
           </div>
@@ -1073,11 +1075,11 @@
                 </td>
                 <td class="col-source">
                   <span class="mobile-label"><span class="zh">来源 / 类别</span><span class="en">Funding</span></span>
-                  <span class="pill pill-national"><span class="zh">国家自然科学基金 · 青年</span><span class="en">NSFC · Youth Program</span></span>
+                  <span class="fund-text"><span class="zh">国家自然科学基金 · 青年</span><span class="en">NSFC · Youth Program</span></span>
                 </td>
                 <td class="col-role">
                   <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
-                  <span class="pill pill-role"><span class="zh">主持</span><span class="en">PI</span></span>
+                  <span class="project-role"><span class="zh">主持</span><span class="en">PI</span></span>
                 </td>
                 <td class="col-amount">
                   <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
@@ -1094,11 +1096,11 @@
                 </td>
                 <td class="col-source">
                   <span class="mobile-label"><span class="zh">来源 / 类别</span><span class="en">Funding</span></span>
-                  <span class="pill pill-national"><span class="zh">国家自然科学基金 · 地区</span><span class="en">NSFC · Regional Program</span></span>
+                  <span class="fund-text"><span class="zh">国家自然科学基金 · 地区</span><span class="en">NSFC · Regional Program</span></span>
                 </td>
                 <td class="col-role">
                   <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
-                  <span class="pill pill-role"><span class="zh">主持</span><span class="en">PI</span></span>
+                  <span class="project-role"><span class="zh">主持</span><span class="en">PI</span></span>
                 </td>
                 <td class="col-amount">
                   <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
@@ -1119,7 +1121,7 @@
                 </td>
                 <td class="col-role">
                   <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
-                  <span class="pill pill-role"><span class="zh">主持</span><span class="en">PI</span></span>
+                  <span class="project-role"><span class="zh">主持</span><span class="en">PI</span></span>
                 </td>
                 <td class="col-amount">
                   <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
@@ -1140,7 +1142,7 @@
                 </td>
                 <td class="col-role">
                   <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
-                  <span class="pill pill-role"><span class="zh">主持</span><span class="en">PI</span></span>
+                  <span class="project-role"><span class="zh">主持</span><span class="en">PI</span></span>
                 </td>
                 <td class="col-amount">
                   <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
@@ -1157,11 +1159,11 @@
                 </td>
                 <td class="col-source">
                   <span class="mobile-label"><span class="zh">来源 / 类别</span><span class="en">Funding</span></span>
-                  <span class="pill pill-national"><span class="zh">国家自然科学基金 · 面上</span><span class="en">NSFC · General Program</span></span>
+                  <span class="fund-text"><span class="zh">国家自然科学基金 · 面上</span><span class="en">NSFC · General Program</span></span>
                 </td>
                 <td class="col-role">
                   <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
-                  <span class="pill pill-join"><span class="zh">参与</span><span class="en">Co-I</span></span>
+                  <span class="project-role"><span class="zh">参与</span><span class="en">Co-I</span></span>
                 </td>
                 <td class="col-amount">
                   <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
@@ -1178,11 +1180,11 @@
                 </td>
                 <td class="col-source">
                   <span class="mobile-label"><span class="zh">来源 / 类别</span><span class="en">Funding</span></span>
-                  <span class="pill pill-national"><span class="zh">国家自然科学基金 · 地区</span><span class="en">NSFC · Regional Program</span></span>
+                  <span class="fund-text"><span class="zh">国家自然科学基金 · 地区</span><span class="en">NSFC · Regional Program</span></span>
                 </td>
                 <td class="col-role">
                   <span class="mobile-label"><span class="zh">角色</span><span class="en">Role</span></span>
-                  <span class="pill pill-join"><span class="zh">参与</span><span class="en">Co-I</span></span>
+                  <span class="project-role"><span class="zh">参与</span><span class="en">Co-I</span></span>
                 </td>
                 <td class="col-amount">
                   <span class="mobile-label"><span class="zh">金额</span><span class="en">Amount</span></span>
@@ -1404,7 +1406,7 @@
             </li>
             <li>
               <span class="pub-num">[18]</span>
-              <span class="pub-cite"><strong>Hu, Dongdong</strong>. Fully decoupled and high-order linearly implicit energy-preserving RK-GSAV methods for the coupled nonlinear wave equation. J. Comput. Appl. Math., 445 (2024), Paper No. 115836, 17 pp.</span>
+              <span class="pub-cite"><strong>Hu, Dongdong</strong>. Fully decoupled and high-order linearly implicit energy-preserving RK-GSAV methods for the coupled nonlinear wave equation. J. Comput. Appl. Math., 445 (2024).</span>
             </li>
             <li>
               <span class="pub-num">[19]</span>
