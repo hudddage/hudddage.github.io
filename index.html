@@ -703,7 +703,19 @@
       font-family: var(--display); font-size: 18px; color: var(--cyan);
     }
     .footer-name { font-family: var(--serif); font-size: 17px; color: var(--paper); }
+    .footer-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
     .footer-note { font-family: var(--mono); font-size: 11px; line-height: 1.8; letter-spacing: 0.08em; text-transform: uppercase; }
+    .footer-updated {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 10px; border: 1px solid rgba(244, 239, 230, 0.18); border-radius: 999px;
+      font-family: var(--mono); font-size: 10px; line-height: 1.6; letter-spacing: 0.07em;
+      text-transform: uppercase; color: rgba(244, 239, 230, 0.5); white-space: nowrap;
+    }
+    .footer-updated::before {
+      content: ""; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--cyan); opacity: 0.8;
+    }
+    .footer-updated time { text-transform: none; letter-spacing: 0.02em; color: rgba(244, 239, 230, 0.68); }
     .footer-top {
       display: inline-flex; align-items: center; gap: 8px;
       font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
@@ -1698,7 +1710,15 @@
         <img src="jxnu-emblem.png" alt="" />
         <img src="math-stats-emblem.png" alt="" />
       </div>
-      <p class="footer-note">Jiangxi Normal University · School of Mathematics and Statistics</p>
+      <div class="footer-meta">
+        <p class="footer-note">Jiangxi Normal University · School of Mathematics and Statistics</p>
+        <p class="footer-updated">
+          <span class="zh">最后更新</span><span class="en">Last updated</span>
+          <span aria-hidden="true">·</span>
+          <time class="zh" datetime="2026-12-17">2026年12月17日</time>
+          <time class="en" datetime="2026-12-17">Dec 17, 2026</time>
+        </p>
+      </div>
       <a class="footer-top" href="#top"><span class="zh">返回顶部</span><span class="en">Top</span> <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
@@ -2554,6 +2574,29 @@
         canvas.classList.remove('is-ready');
         hero.classList.remove('has-webgl');
       }
+    })();
+
+    (function () {
+      'use strict';
+      var modified = new Date(document.lastModified);
+      if (isNaN(modified.getTime())) return;
+
+      var dateOptionsZh = {
+        timeZone: 'Asia/Shanghai',
+        year: 'numeric', month: 'long', day: 'numeric'
+      };
+      var dateOptionsEn = {
+        timeZone: 'Asia/Shanghai',
+        year: 'numeric', month: 'short', day: 'numeric'
+      };
+      var displayZh = modified.toLocaleDateString('zh-CN', dateOptionsZh);
+      var displayEn = modified.toLocaleDateString('en-US', dateOptionsEn);
+
+      var times = Array.prototype.slice.call(document.querySelectorAll('.footer-updated time'));
+      times.forEach(function (el) {
+        el.setAttribute('datetime', modified.toISOString());
+        el.textContent = el.classList.contains('zh') ? displayZh : displayEn;
+      });
     })();
 
   </script>
