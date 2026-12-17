@@ -276,6 +276,18 @@
       color: rgba(244, 239, 230, 0.51);
       font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
     }
+    .hero-updated {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 10px; border: 1px solid rgba(244, 239, 230, 0.18); border-radius: 999px;
+      font-family: var(--mono); font-size: 10px; line-height: 1.6; letter-spacing: 0.07em;
+      color: rgba(244, 239, 230, 0.5); white-space: nowrap;
+    }
+    .hero-updated::before {
+      content: ""; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--cyan); opacity: 0.8;
+    }
+    .hero-updated time { text-transform: none; letter-spacing: 0.02em; color: rgba(244, 239, 230, 0.68); }
+    body.lang-en .hero-foot { max-width: 1300px; }
     .scroll-cue { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
     .scroll-cue::before {
       content: ""; width: 1px; height: 34px;
@@ -703,19 +715,7 @@
       font-family: var(--display); font-size: 18px; color: var(--cyan);
     }
     .footer-name { font-family: var(--serif); font-size: 17px; color: var(--paper); }
-    .footer-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
     .footer-note { font-family: var(--mono); font-size: 11px; line-height: 1.8; letter-spacing: 0.08em; text-transform: uppercase; }
-    .footer-updated {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 4px 10px; border: 1px solid rgba(244, 239, 230, 0.18); border-radius: 999px;
-      font-family: var(--mono); font-size: 10px; line-height: 1.6; letter-spacing: 0.07em;
-      text-transform: uppercase; color: rgba(244, 239, 230, 0.5); white-space: nowrap;
-    }
-    .footer-updated::before {
-      content: ""; width: 5px; height: 5px; border-radius: 50%;
-      background: var(--cyan); opacity: 0.8;
-    }
-    .footer-updated time { text-transform: none; letter-spacing: 0.02em; color: rgba(244, 239, 230, 0.68); }
     .footer-top {
       display: inline-flex; align-items: center; gap: 8px;
       font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
@@ -773,7 +773,7 @@
       .lang-switch { top: 13px; right: 13px; min-width: 62px; padding: 9px 13px; font-size: 11.5px; }
       .mobile-index { padding-right: 84px; }
       .hero { min-height: 690px; }
-      body.lang-en .hero { min-height: 820px; }
+      body.lang-en .hero { min-height: 880px; }
       .hero__top { padding-top: 22px; padding-bottom: 20px; padding-right: 82px; }
       .brand { font-size: 11.5px; gap: 11px; }
       .brand-mark { width: 32px; height: 32px; font-size: 17px; }
@@ -873,10 +873,10 @@
       .hero-position { margin-top: 16px; font-size: 19px; }
       .hero-tagline { font-size: 12.5px; }
       .hero-actions { margin-top: 21px; }
-      .hero-foot { margin-top: 22px; font-size: 13px; }
+      .hero-foot { margin-top: 22px; font-size: 13px; gap: 10px 16px; }
     }
     @media (max-width: 340px) {
-      body.lang-en .hero { min-height: 880px; }
+      body.lang-en .hero { min-height: 920px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -943,11 +943,17 @@
         </div>
       </div>
 
-      <div class="hero-foot" aria-hidden="true">
-        <span class="scroll-cue"><span class="zh">向下浏览</span><span class="en">Scroll to explore</span></span>
-        <span class="hero-eq">∂u/∂t + (u·∇)u = −∇p + νΔu &nbsp;·&nbsp; ∇·u = 0</span>
-        <span class="hero-hint"><span class="zh">拖动鼠标扰动流场</span><span class="en">Drag to stir the flow</span></span>
-        <span class="hero-status"><span class="status-dot"></span> LIVE · 2D NAVIER–STOKES</span>
+      <div class="hero-foot">
+        <span class="scroll-cue" aria-hidden="true"><span class="zh">向下浏览</span><span class="en">Scroll to explore</span></span>
+        <span class="hero-eq" aria-hidden="true">∂u/∂t + (u·∇)u = −∇p + νΔu &nbsp;·&nbsp; ∇·u = 0</span>
+        <span class="hero-hint" aria-hidden="true"><span class="zh">拖动鼠标扰动流场</span><span class="en">Drag to stir the flow</span></span>
+        <span class="hero-status" aria-hidden="true"><span class="status-dot"></span> LIVE · 2D NAVIER–STOKES</span>
+        <span class="hero-updated">
+          <span class="zh">最后更新</span><span class="en">Last updated</span>
+          <span aria-hidden="true">·</span>
+          <time class="zh" datetime="2026-12-17">2026年12月17日</time>
+          <time class="en" datetime="2026-12-17">Dec 17, 2026</time>
+        </span>
       </div>
     </div>
   </header>
@@ -1710,15 +1716,7 @@
         <img src="jxnu-emblem.png" alt="" />
         <img src="math-stats-emblem.png" alt="" />
       </div>
-      <div class="footer-meta">
-        <p class="footer-note">Jiangxi Normal University · School of Mathematics and Statistics</p>
-        <p class="footer-updated">
-          <span class="zh">最后更新</span><span class="en">Last updated</span>
-          <span aria-hidden="true">·</span>
-          <time class="zh" datetime="2026-12-17">2026年12月17日</time>
-          <time class="en" datetime="2026-12-17">Dec 17, 2026</time>
-        </p>
-      </div>
+      <p class="footer-note">Jiangxi Normal University · School of Mathematics and Statistics</p>
       <a class="footer-top" href="#top"><span class="zh">返回顶部</span><span class="en">Top</span> <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
@@ -2592,7 +2590,7 @@
       var displayZh = modified.toLocaleDateString('zh-CN', dateOptionsZh);
       var displayEn = modified.toLocaleDateString('en-US', dateOptionsEn);
 
-      var times = Array.prototype.slice.call(document.querySelectorAll('.footer-updated time'));
+      var times = Array.prototype.slice.call(document.querySelectorAll('.hero-updated time'));
       times.forEach(function (el) {
         el.setAttribute('datetime', modified.toISOString());
         el.textContent = el.classList.contains('zh') ? displayZh : displayEn;
